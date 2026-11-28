@@ -21,8 +21,13 @@
   if (vat) extras.push('VAT number: ' + vat);
   if (ico) extras.push('ICO registration: ' + ico);
 
+  // Sole trader shown by trading name only, if no owner name is set.
+  if (!complete && (type === 'sole_trader' || type === 'partnership') && !owner && addr) {
+    who = brand + ', ' + addr + '.';
+    complete = true;
+  }
   var controller = complete
-    ? (type === 'limited_company' ? co + ' (trading as ' + brand + '), ' + addr : owner + ' (trading as ' + brand + '), ' + addr)
+    ? (type === 'limited_company' ? co + ' (trading as ' + brand + '), ' + addr : (owner ? owner + ' (trading as ' + brand + '), ' : brand + ', ') + addr)
     : '';
 
   var fills = {

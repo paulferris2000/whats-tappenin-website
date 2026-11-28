@@ -46,7 +46,7 @@ window.WT_CONFIG = {
 
     // Geographic business address (a PO Box isn't enough).
     // Limited companies: use the registered office address.
-    address: "",           // e.g. "Unit 1, Example Street, Belfast, BT1 1AA"
+    address: "Belfast, UK",           // e.g. "Unit 1, Example Street, Belfast, BT1 1AA"
 
     // Only if VAT registered, e.g. "GB123456789"
     vatNumber: "",
