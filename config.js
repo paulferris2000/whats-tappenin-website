@@ -8,7 +8,7 @@ window.WT_CONFIG = {
   // Where form submissions are sent. Leave empty until connected.
   // Formspree example:   "https://formspree.io/f/abcdwxyz"
   // Netlify Forms:       "/"   (only when the site is hosted on Netlify)
-  formEndpoint: "",
+  formEndpoint: "https://app.whatstappenin.com/api/enquiry",
 
   // Where the "Sign in" button goes: your customer portal's sign-in page,
   // e.g. "https://app.yourdomain.co.uk/login". Leave empty to hide the button.
@@ -55,7 +55,7 @@ window.WT_CONFIG = {
     icoNumber: "",
 
     // Services that process form data for you (shown in the privacy policy)
-    formProvider: "Formspree, Inc. (USA)",      // or "Netlify, Inc. (USA)"
+    formProvider: "Render Services, Inc., our hosting provider (servers in Frankfurt, Germany)",
     marketingProvider: "",                       // e.g. "MailerLite (EU)" – leave empty if none
 
     // Date you last updated the privacy policy and terms, e.g. "1 December 2026"
