@@ -23,10 +23,10 @@ window.WT_CONFIG = {
 
   // Full profile URLs. Empty ones are hidden.
   social: {
-    instagram: "",
+    instagram: "https://www.instagram.com/whats.tappenin/",
     facebook: "",
     tiktok: "",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/company/147022502/",
     x: ""
   },
 
