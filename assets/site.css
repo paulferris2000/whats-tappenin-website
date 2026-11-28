@@ -297,7 +297,9 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .ftr h4{color:#fff;font-size:15px;margin:0 0 14px}
 .ftr ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .ftr a{text-decoration:none}.ftr a:hover{color:var(--y)}
-.ftr .legal{margin:48px 0 0;font-size:14px;line-height:1.6;color:#A9A89C;max-width:90ch}
+.ftr .legal{margin:48px 0 0;font-size:15px;line-height:1.6;color:#D7D6CB;max-width:90ch}
+.ftr .legal a{color:#F7F472;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+a[x-apple-data-detectors]{color:inherit!important;text-decoration:inherit!important;font:inherit!important}
 .ftr .legal.legal-missing{border:1.5px dashed #5a5a50;border-radius:12px;padding:12px 14px;color:#E8D36B}
 .ftr .bot{margin-top:24px;padding-top:24px;border-top:1px solid #2a2a27;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px}
 @media(max-width:700px){.ftr .top{grid-template-columns:1fr 1fr}.ftr .top>div:first-child{grid-column:1/-1}}

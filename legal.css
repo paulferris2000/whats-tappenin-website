@@ -33,3 +33,6 @@ footer .legal.legal-missing{background:none;color:#E8D36B;border:1.5px dashed #5
 a{color:inherit}
 :focus-visible{outline:3px solid #FF6B4A;outline-offset:3px;border-radius:4px}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:4px 0}.stack td::before{content:attr(data-l);display:block;font-weight:700;color:var(--ink);font-size:13px}}
+
+footer .legal a{color:#F7F472;text-decoration:underline;overflow-wrap:anywhere}
+a[x-apple-data-detectors]{color:inherit!important;text-decoration:inherit!important;font:inherit!important}

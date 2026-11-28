@@ -42,7 +42,11 @@
 
   document.querySelectorAll('[data-legal="identity"]').forEach(function (el) {
     if (complete) {
-      el.textContent = who + (extras.length ? ' ' + extras.join(' · ') : '');
+      var esc = function (t) { return String(t).replace(/[&<>"']/g, function (ch) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); };
+      var parts = extras.map(function (x) {
+        return x.indexOf('Email: ') === 0 ? 'Email: <a href="mailto:' + esc(email) + '">' + esc(email) + '</a>' : esc(x);
+      });
+      el.innerHTML = esc(who) + (parts.length ? ' ' + parts.join(' · ') : '');
       el.classList.remove('legal-missing');
     } else {
       el.textContent = 'Legal business details (name, address and registration) must be added in config.js before launch.';
