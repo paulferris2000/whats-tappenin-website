@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What's Tappenin'? | Smart NFC Products for Business</title>
-<meta name="description" content="What's Tappenin'? creates NFC products that connect physical things to useful digital experiences: smart business cards, Google and Tripadvisor review stands for restaurants, Airbnb guest guides and more. One tap. Endless possibilities.">
+<meta name="description" content="What's Tappenin'? creates NFC products that connect physical things to useful digital experiences: Google and Tripadvisor review stands for restaurants, Airbnb guest guides and more. One tap. Endless possibilities.">
 <meta name="theme-color" content="#F7F472">
 <meta property="og:type" content="website">
 <meta property="og:title" content="What's Tappenin'? | One tap. Endless possibilities.">
@@ -20,301 +20,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"What's Tappenin'?","slogan":"One tap. Endless possibilities.","areaServed":"Northern Ireland","description":"NFC products that connect physical things to useful digital experiences."}
 </script>
-<style>
-/*
-VOICE: confident, playful start-up; short lines, plain promises, nothing invented.
-IDEA: the page behaves like the tap itself: yellow field, black object, rings spreading out.
-PICTURE: a hand-held phone tapping a café table stand, signal rings pulsing, a "review page opened" toast.
-COLOUR and TYPE: brand yellow + near-black, coral as the one sharp accent; Archivo stretched wide (echoing the wordmark).
-LAYOUT: yellow hero, black ticker, then calm paper sections; product cards with drawn mock-ups; one-column forms.
-*/
-:root{
-  color-scheme:light dark;
-  --y:#F7F472;--y2:#EDE85A;--k:#141414;--coral:#FF6B4A;
-  --bg:light-dark(#FFFEF7,#101010);
-  --ink:light-dark(#141414,#F4F3EA);
-  --muted:light-dark(#55554C,#B2B1A6);
-  --card:light-dark(#FFFFFF,#1A1A1A);
-  --soft:light-dark(#F4F1DE,#1E1E1A);
-  --line:light-dark(#E6E3CF,#2C2C28);
-  --r:22px;
-  --wide:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--wide);overflow-x:clip}
-img,svg{display:block;max-width:100%}
-a{color:inherit}
-h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h2{font-size:clamp(32px,4.4vw,52px)}
-h3{font-size:21px;line-height:1.2;font-stretch:110%}
-p{margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
-.band{padding:clamp(64px,9vw,120px) 0}
-.lede{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:60ch;margin-top:18px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--k);color:#fff;padding:10px 16px;border-radius:10px;z-index:99}
-.skip:focus{left:12px}
-:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--k);font:700 16px/1 var(--wide);font-stretch:108%;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s;white-space:nowrap}
-.btn-dark{background:var(--k);color:var(--y)}
-.btn-dark:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(0,0,0,.55)}
-.btn-ghost{background:transparent;color:var(--k)}
-.btn-ghost:hover{background:var(--k);color:var(--y)}
-.btn-yellow{background:var(--y);color:var(--k);border-color:var(--y)}
-.btn-yellow:hover{transform:translateY(-2px);background:#fff;border-color:#fff}
-.btn svg{width:18px;height:18px}
-
-/* header */
-.hdr{position:sticky;top:0;z-index:50;background:var(--y);color:var(--k);transition:box-shadow .25s}
-.hdr.stuck{box-shadow:0 1px 0 rgba(0,0,0,.12),0 10px 30px -18px rgba(0,0,0,.5)}
-.hdr .wrap{display:flex;align-items:center;gap:20px;height:76px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
-.brand .mk{width:40px;height:auto}
-.brand .wm{height:34px;width:auto}
-.hdr nav{margin-left:auto}
-.nav{display:flex;gap:4px;list-style:none;padding:0;margin-block:0}
-.nav a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15.5px}
-.nav a:hover{background:rgba(0,0,0,.08)}
-.hdr .btn{min-height:46px;padding:0 20px;font-size:15px}
-.burger{display:none;margin-left:auto;width:48px;height:48px;border-radius:14px;border:2px solid var(--k);background:transparent;color:var(--k);cursor:pointer}
-.burger span{display:block;width:20px;height:2px;background:currentColor;margin:4px auto;transition:transform .25s,opacity .25s}
-.hdr.open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.hdr.open .burger span:nth-child(2){opacity:0}
-.hdr.open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-@media(max-width:1100px){
-  .burger{display:block}
-  .nav,.hdr .cta-top{display:none}
-  .hdr .signin{display:none!important}
-  .hdr.open .nav{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:76px;max-height:calc(100vh - 76px);overflow-y:auto;background:var(--y);padding:8px max(5vw,18px) 18px;box-shadow:0 20px 30px -20px rgba(0,0,0,.4)}
-  .hdr.open .nav a{font-size:20px;padding:14px 6px;border-bottom:1px solid rgba(0,0,0,.1);border-radius:0}
-  .hdr.open .nav .m-cta{display:block;margin-top:14px}
-  .hdr.open .nav .m-signin{display:block}
-  .hdr.open .nav .m-cta a{border:0;display:flex;font-size:17px;border-radius:999px;padding:0}
-}
-.nav .m-cta,.nav .m-signin{display:none}
-.nav a{white-space:nowrap}
-.hdr .signin{background:transparent;color:var(--k)}
-.hdr .signin:hover{background:var(--k);color:var(--y)}
-.hdr .signin svg{width:18px;height:18px}
-.hdr.open .nav .m-signin a{font-weight:700}
-
-/* hero */
-.hero{background:var(--y);color:var(--k);position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(48px,6vw,88px)}
-.slogan{display:inline-flex;align-items:center;gap:10px;background:var(--k);color:var(--y);font-weight:700;font-size:15px;padding:8px 16px 8px 10px;border-radius:999px;margin-bottom:26px}
-.slogan svg{width:22px;height:22px}
-.hero h1{font-size:clamp(42px,5.6vw,76px);line-height:.98;letter-spacing:-.035em;font-stretch:122%}
-.hero h1 span{display:block}
-.hero .sub{font-size:clamp(17px,1.55vw,20px);max-width:34em;margin-top:24px;color:#2c2c26}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.hero .note{margin-top:22px;font-size:14.5px;color:#3d3d34;display:flex;align-items:center;gap:8px}
-.hero .note svg{width:18px;height:18px;flex:none}
-.scene{position:relative;aspect-ratio:600/560;width:100%}
-.scene svg{width:100%;height:100%;overflow:visible}
-.rip{transform-box:view-box;transform-origin:305px 300px;animation:rip 2.8s cubic-bezier(.2,.6,.3,1) infinite;opacity:0}
-.rip.r2{animation-delay:.9s}.rip.r3{animation-delay:1.8s}
-@keyframes rip{0%{transform:scale(.25);opacity:.8}100%{transform:scale(2.4);opacity:0}}
-.toast{animation:toast 5.6s ease-in-out infinite}
-@keyframes toast{0%,12%{opacity:0;transform:translateY(10px)}20%,85%{opacity:1;transform:none}95%,100%{opacity:0;transform:translateY(-4px)}}
-.phone-tap{animation:tap 2.8s ease-in-out infinite;transform-box:view-box;transform-origin:305px 300px}
-@keyframes tap{0%,100%{transform:translate(8px,-6px)}35%,55%{transform:none}}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.scene{max-width:520px;margin:6px auto 0;width:100%}}
-
-/* ticker */
-.ticker{background:var(--k);color:var(--y);overflow:hidden;white-space:nowrap;border-block:1px solid #000}
-.ticker .row{display:flex;width:max-content;animation:tick 45s linear infinite;padding:16px 0;will-change:transform}
-.ticker:hover .row{animation-play-state:paused}
-.ticker .item{font-weight:700;font-stretch:115%;font-size:19px;display:inline-flex;align-items:center;gap:12px;flex:none}
-.ticker .ic{width:38px;height:38px;border-radius:50%;background:var(--y);color:var(--k);display:grid;place-items:center;flex:none}
-.ticker .ic svg{width:20px;height:20px}
-.ticker .item::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral);margin:0 30px 0 18px}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* how it works */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:52px;counter-reset:s}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;overflow:hidden}
-.step .art{height:150px;border-radius:16px;background:var(--soft);display:grid;place-items:center;margin-bottom:24px}
-.step .art svg{height:120px;width:auto}
-.step .k{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--y);color:var(--k);font-weight:800;margin-bottom:14px;font-size:15px}
-.step p{color:var(--muted);margin-top:8px}
-.noapp{margin-top:20px;display:flex;gap:18px;align-items:center;background:var(--k);color:#F4F3EA;border-radius:var(--r);padding:24px 28px}
-.noapp svg{width:46px;height:46px;flex:none;color:var(--y)}
-.noapp strong{color:var(--y)}
-@media(max-width:860px){.steps{grid-template-columns:1fr}.step{display:grid;grid-template-columns:120px 1fr;gap:0 20px;align-items:center}.step .art{height:120px;margin:0;grid-row:span 3}.step .art svg{height:96px}}
-@media(max-width:460px){.step{grid-template-columns:1fr}.step .art{margin-bottom:18px}}
-
-/* products */
-.prod-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
-.pre{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
-.pre i{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,107,74,.2)}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;margin-top:48px}
-.card{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
-.card.wide{grid-column:span 3}
-.card:hover{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(0,0,0,.45)}
-.card .pic{aspect-ratio:400/260;overflow:hidden}
-.card .pic svg{width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.card:hover .pic svg{transform:scale(1.04)}
-.card .body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card .tag{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--muted)}
-.card p{color:var(--muted);flex:1}
-.card .btn{align-self:flex-start;min-height:46px;margin-top:8px;font-size:15px;border-color:var(--ink);color:var(--ink);background:transparent}
-.card .btn:hover{background:var(--k);border-color:var(--k);color:var(--y)}
-@media(max-width:1000px){.card,.card.wide{grid-column:span 3}}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.card,.card.wide{grid-column:auto}}
-
-/* solutions */
-.sol{background:var(--k);color:#F4F3EA}
-.sol .lede{color:#B9B8AC}
-.sol-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
-.ind{border:1px solid #2F2F2B;border-radius:var(--r);padding:24px;transition:background .25s,border-color .25s}
-.ind:hover{background:#1C1C1A;border-color:#47473f}
-.ind svg{width:30px;height:30px;color:var(--y);margin-bottom:18px}
-.ind p{color:#B9B8AC;font-size:15.5px;margin-top:8px}
-.idea{background:var(--y);color:var(--k);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
-.idea h3{font-size:24px}
-.idea .btn{align-self:flex-start;min-height:46px;font-size:15px}
-@media(max-width:1000px){.sol-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.sol-grid{grid-template-columns:1fr}}
-
-/* pricing */
-.price-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
-.bill{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
-.bill button{font:700 15px/1 var(--wide);border:0;background:transparent;color:var(--ink);padding:11px 16px;border-radius:999px;cursor:pointer;min-height:44px}
-.bill button[aria-pressed=true]{background:var(--k);color:var(--y)}
-.bill small{font-weight:600;color:var(--coral);margin-left:4px}
-.bill button[aria-pressed=true] small{color:var(--y);opacity:.8}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;position:relative}
-.plan.hl{border:2px solid var(--k);box-shadow:0 24px 48px -30px rgba(0,0,0,.45)}
-.plan .flag{position:absolute;top:-13px;left:24px;background:var(--y);color:var(--k);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;border:2px solid var(--k)}
-.plan h3{font-size:22px}
-.plan .for{color:var(--muted);font-size:15px;margin-top:-6px}
-.plan .amt{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
-.plan .amt b{font-size:44px;font-weight:800;font-stretch:118%;letter-spacing:-.03em;line-height:1;white-space:nowrap}
-.plan .amt span{color:var(--muted);font-size:15px;white-space:nowrap}
-.plan .setup{font-size:14.5px;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line)}
-.plan .setup b{color:var(--ink)}
-.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;flex:1}
-.plan li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15px}
-.plan li svg{width:20px;height:20px;margin-top:2px}
-.plan .btn{align-self:stretch;min-height:48px;font-size:15px}
-.plan .btn.btn-ghost{color:var(--ink);border-color:var(--ink)}
-.plan .btn.btn-ghost:hover{background:var(--k);color:var(--y);border-color:var(--k)}
-.price-note{color:var(--muted);font-size:14px;margin-top:22px}
-@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.plans{grid-template-columns:1fr}.plan .amt b{font-size:38px}}
-
-/* about */
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:start}
-.quote{font-size:clamp(19px,1.8vw,23px);line-height:1.45;font-weight:600;font-stretch:108%;letter-spacing:-.01em}
-.quote strong{font-weight:800}
-.pillars{display:grid;gap:14px;margin-top:34px}
-.pill{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;padding:20px;border-radius:18px;background:var(--soft)}
-.pill .ic{width:48px;height:48px;border-radius:14px;background:var(--k);color:var(--y);display:grid;place-items:center}
-.pill .ic svg{width:24px;height:24px}
-.pill p{color:var(--muted);font-size:15.5px;margin-top:4px}
-@media(min-width:861px){.about .wrap>div:first-child{position:sticky;top:120px}}
-@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
-
-/* register */
-.reg{background:var(--y);color:var(--k)}
-.reg .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
-.reg .lede{color:#33332b}
-.perks{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px}
-.perks li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
-.perks svg{width:24px;height:24px;flex:none}
-.form{background:#fff;color:#141414;border-radius:28px;padding:clamp(22px,3.4vw,40px);box-shadow:0 30px 60px -30px rgba(0,0,0,.45);color-scheme:light}
-.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.full{grid-column:1/-1}
-label,.lbl{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
-.opt{font-weight:400;color:#6b6b60}
-input[type=text],input[type=email],select,textarea{width:100%;font:16px/1.4 var(--wide);color:#141414;background:#FAFAF5;border:1.5px solid #D9D7C6;border-radius:14px;padding:13px 14px;min-height:50px;transition:border-color .2s,box-shadow .2s}
-textarea{min-height:120px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#141414;box-shadow:0 0 0 4px rgba(247,244,114,.9)}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:0}
-.chips legend{padding:0;font-weight:700;font-size:15px;margin-bottom:10px}
-.chip{position:relative}
-.chip input{position:absolute;opacity:0;width:1px;height:1px}
-.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #D9D7C6;background:#FAFAF5;font-weight:600;font-size:15px;cursor:pointer;transition:all .2s}
-.chip span::before{content:"";width:16px;height:16px;border-radius:5px;border:1.5px solid #8d8c80;background:#fff;transition:all .2s}
-.chip input:checked+span{background:#141414;color:#F7F472;border-color:#141414}
-.chip input:checked+span::before{background:#F7F472 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='4'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat;border-color:#F7F472}
-.chip input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
-.check{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-weight:400;font-size:15px;color:#3a3a33;margin:0;cursor:pointer}
-.check input{width:22px;height:22px;margin:1px 0 0;accent-color:#141414}
-.check a{font-weight:600}
-.consent{display:grid;gap:14px;padding:18px;border-radius:16px;background:#F6F5EC}
-.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
-.submit{width:100%;margin-top:6px;min-height:56px;font-size:17px}
-.submit[disabled]{opacity:.6;cursor:progress}
-.fine{font-size:13.5px;color:#6b6b60;margin-top:12px;text-align:center}
-.err{color:#B3261E;font-size:14px;margin-top:6px;font-weight:600}
-.status{border-radius:14px;padding:14px 16px;font-size:15px;margin-bottom:18px;display:none}
-.status.show{display:block}
-.status.setup{background:#FFF1D6;border:1.5px dashed #C98A00;color:#5a3d00}
-.status.bad{background:#FDE7E4;border:1.5px solid #E5A097;color:#7A1C12}
-.done{text-align:center;padding:30px 10px}
-.done .tick{width:84px;height:84px;margin:0 auto 22px;border-radius:50%;background:#F7F472;display:grid;place-items:center}
-.done .tick svg{width:40px;height:40px}
-.done h3{font-size:26px}
-.done p{color:#55554c;margin-top:10px}
-@media(max-width:900px){.reg .wrap{grid-template-columns:1fr}}
-@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
-
-/* faq */
-.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-weight:700;font-size:18.5px;font-stretch:106%}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .3s,background-color .3s}
-.faq details[open] summary::after{transform:rotate(45deg);background-color:var(--y)}
-.faq .ans{color:var(--muted);padding:0 50px 24px 0;display:grid;gap:10px}
-@media(max-width:860px){.faq .wrap{grid-template-columns:1fr}.faq .ans{padding-right:0}}
-
-/* contact */
-.contact{background:var(--soft)}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.cinfo{display:grid;gap:14px;margin-top:30px}
-.crow{display:flex;gap:14px;align-items:center;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-decoration:none}
-.crow svg{width:24px;height:24px;flex:none}
-.crow small{display:block;color:var(--muted);font-size:13.5px}
-.crow b{overflow-wrap:anywhere}
-.socials{display:flex;flex-wrap:wrap;gap:10px}
-.socials a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:var(--y);transition:transform .2s}
-.socials a:hover{transform:translateY(-3px) rotate(-6deg)}
-.socials svg{width:20px;height:20px}
-.setup-hint{font-size:14px;color:var(--muted);border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px}
-@media(max-width:900px){.contact .wrap{grid-template-columns:1fr}}
-
-/* footer */
-.ftr{background:var(--k);color:#C9C8BC;padding:72px 0 36px}
-.ftr .top{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
-.ftr .wm{height:62px;width:auto}
-.ftr .sl{color:var(--y);font-weight:700;font-size:20px;font-stretch:112%;margin-top:18px}
-.ftr h4{color:#fff;font-size:15px;margin:0 0 14px}
-.ftr ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.ftr a{text-decoration:none}.ftr a:hover{color:var(--y)}
-.ftr .legal{margin:48px 0 0;font-size:14px;line-height:1.6;color:#A9A89C;max-width:90ch}
-.ftr .legal.legal-missing{border:1.5px dashed #5a5a50;border-radius:12px;padding:12px 14px;color:#E8D36B}
-.ftr .bot{margin-top:24px;padding-top:24px;border-top:1px solid #2a2a27;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px}
-@media(max-width:700px){.ftr .top{grid-template-columns:1fr 1fr}.ftr .top>div:first-child{grid-column:1/-1}}
-
-/* reveal */
-.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .ticker .row{animation:tick 70s linear infinite!important}
-  .js .rv{opacity:1;transform:none}
-  .rip{opacity:0}.toast{opacity:1}
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -342,8 +48,8 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
       <ul class="nav" id="nav">
         <li><a href="#top">Home</a></li>
         <li><a href="#what-we-do">What We Do</a></li>
-        <li><a href="#products">Products</a></li>
-        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#register">Contact</a></li>
         <li class="m-signin" hidden><a data-portal href="#">Customer sign in</a></li>
@@ -436,8 +142,8 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 
 <div class="ticker" aria-hidden="true">
   <div class="row">
-    <span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span>Google reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bubble"/></svg></span>Tripadvisor reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-card"/></svg></span>Contact cards</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-home"/></svg></span>Airbnb smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bed"/></svg></span>Hotel smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span>Google reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bubble"/></svg></span>Tripadvisor reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-card"/></svg></span>Contact cards</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-home"/></svg></span>Airbnb smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bed"/></svg></span>Hotel smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span>Google reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bubble"/></svg></span>Tripadvisor reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-card"/></svg></span>Contact cards</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-home"/></svg></span>Airbnb smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bed"/></svg></span>Hotel smart tags</span>
-    <span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span>Google reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bubble"/></svg></span>Tripadvisor reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-card"/></svg></span>Contact cards</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-home"/></svg></span>Airbnb smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bed"/></svg></span>Hotel smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span>Google reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bubble"/></svg></span>Tripadvisor reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-card"/></svg></span>Contact cards</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-home"/></svg></span>Airbnb smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bed"/></svg></span>Hotel smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span>Google reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bubble"/></svg></span>Tripadvisor reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-card"/></svg></span>Contact cards</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-home"/></svg></span>Airbnb smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bed"/></svg></span>Hotel smart tags</span>
+    <span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span>Google reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bubble"/></svg></span>Tripadvisor reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-home"/></svg></span>Airbnb smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bed"/></svg></span>Hotel smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span>Google reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bubble"/></svg></span>Tripadvisor reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-home"/></svg></span>Airbnb smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bed"/></svg></span>Hotel smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span>Google reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bubble"/></svg></span>Tripadvisor reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-home"/></svg></span>Airbnb smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bed"/></svg></span>Hotel smart tags</span>
+    <span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span>Google reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bubble"/></svg></span>Tripadvisor reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-home"/></svg></span>Airbnb smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bed"/></svg></span>Hotel smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span>Google reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bubble"/></svg></span>Tripadvisor reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-home"/></svg></span>Airbnb smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bed"/></svg></span>Hotel smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span>Google reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bubble"/></svg></span>Tripadvisor reviews</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-home"/></svg></span>Airbnb smart tags</span><span class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-bed"/></svg></span>Hotel smart tags</span>
   </div>
 </div>
 
@@ -449,7 +155,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
     <div class="steps">
       <article class="step rv">
         <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 140 120"><rect x="16" y="54" width="70" height="50" rx="10" fill="#141414"/><use href="#waves" x="36" y="64" width="30" height="30" color="#F7F472"/><g transform="rotate(-18 96 46)"><rect x="76" y="6" width="44" height="80" rx="9" fill="#141414"/><rect x="80" y="11" width="36" height="70" rx="6" fill="#F7F472"/></g><circle cx="86" cy="60" r="14" fill="none" stroke="#FF6B4A" stroke-width="3"/><circle cx="86" cy="60" r="24" fill="none" stroke="#FF6B4A" stroke-width="2" opacity=".5"/></svg>
+          <svg viewBox="0 0 140 120"><rect x="16" y="54" width="70" height="50" rx="10" fill="#141414"/><use href="#waves" x="36" y="64" width="30" height="30" color="#F7F472"/><circle class="s1-ring" cx="86" cy="60" r="14" fill="none" stroke="#FF6B4A" stroke-width="3"/><circle class="s1-ring r2" cx="86" cy="60" r="14" fill="none" stroke="#FF6B4A" stroke-width="3"/><g class="s1-phone"><g transform="rotate(-18 96 46)"><rect x="76" y="6" width="44" height="80" rx="9" fill="#141414"/><rect x="80" y="11" width="36" height="70" rx="6" fill="#F7F472"/></g></g></svg>
         </div>
         <span class="k">1</span>
         <h3>Tap</h3>
@@ -457,7 +163,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
       </article>
       <article class="step rv">
         <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 140 120"><rect x="44" y="6" width="54" height="104" rx="11" fill="#141414"/><rect x="49" y="12" width="44" height="92" rx="7" fill="#fff"/><rect x="49" y="12" width="44" height="26" fill="#F7F472"/><path d="M60 58h22M60 68h16M60 78h20" stroke="#141414" stroke-width="4" stroke-linecap="round"/><path d="M14 58h22M104 58h22" stroke="#FF6B4A" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 7"/></svg>
+          <svg viewBox="0 0 140 120"><rect x="44" y="6" width="54" height="104" rx="11" fill="#141414"/><rect x="49" y="12" width="44" height="92" rx="7" fill="#fff"/><rect class="s2-head" x="49" y="12" width="44" height="26" fill="#F7F472"/><path class="s2-line l1" d="M60 58h22" stroke="#141414" stroke-width="4" stroke-linecap="round"/><path class="s2-line l2" d="M60 68h16" stroke="#141414" stroke-width="4" stroke-linecap="round"/><path class="s2-line l3" d="M60 78h20" stroke="#141414" stroke-width="4" stroke-linecap="round"/><path class="s2-flow" d="M10 58h28M102 58h28" stroke="#FF6B4A" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 7"/></svg>
         </div>
         <span class="k">2</span>
         <h3>Connect</h3>
@@ -465,11 +171,11 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
       </article>
       <article class="step rv">
         <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 140 120"><rect x="14" y="14" width="50" height="40" rx="10" fill="#141414"/><path d="M26 28h26M26 38h18" stroke="#F7F472" stroke-width="4" stroke-linecap="round"/><rect x="76" y="14" width="50" height="40" rx="10" fill="#F7F472" stroke="#141414" stroke-width="3"/><use href="#star" x="88" y="22" width="24" height="24" color="#141414"/><rect x="14" y="66" width="50" height="40" rx="10" fill="#FF6B4A"/><path d="M28 92a12 12 0 0 1 22 0M33 86a6 6 0 0 1 12 0" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round"/><rect x="76" y="66" width="50" height="40" rx="10" fill="#141414"/><path d="M90 86l6 6 12-12" stroke="#F7F472" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 140 120"><g class="s3-t t1"><rect x="14" y="14" width="50" height="40" rx="10" fill="#141414"/><path d="M26 28h26M26 38h18" stroke="#F7F472" stroke-width="4" stroke-linecap="round"/></g><g class="s3-t t2"><rect x="76" y="14" width="50" height="40" rx="10" fill="#F7F472" stroke="#141414" stroke-width="3"/><use href="#star" x="88" y="22" width="24" height="24" color="#141414"/></g><g class="s3-t t3"><rect x="14" y="66" width="50" height="40" rx="10" fill="#FF6B4A"/><path d="M28 92a12 12 0 0 1 22 0M33 86a6 6 0 0 1 12 0" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round"/></g><g class="s3-t t4"><rect x="76" y="66" width="50" height="40" rx="10" fill="#141414"/><path d="M90 86l6 6 12-12" stroke="#F7F472" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
         </div>
         <span class="k">3</span>
         <h3>Discover</h3>
-        <p>They leave reviews, save contact details, find guest information, instructions and much more.</p>
+        <p>They leave reviews, find Wi-Fi and guest information, instructions and much more.</p>
       </article>
     </div>
     <div class="noapp rv">
@@ -479,67 +185,14 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
   </div>
 </section>
 
-<!-- PRODUCTS -->
-<section class="band" id="products" aria-labelledby="prod-h" style="padding-top:0">
+
+
+
+<!-- MORE -->
+<section class="band more" aria-label="Products and pricing">
   <div class="wrap">
-    <div class="prod-head">
-      <div>
-        <h2 id="prod-h" class="rv">Products &amp; solutions</h2>
-        <p class="lede rv">Smart, good-looking NFC products designed around real moments in your business.</p>
-      </div>
-      <span class="pre rv"><i></i>Pre-launch: we're collecting interest now</span>
-    </div>
-
-    <div class="grid">
-      <article class="card wide rv">
-        <div class="pic"><svg viewBox="0 0 400 260" role="img" aria-label="Mock-up of a black NFC review stand with five stars"><rect width="400" height="260" fill="#F7F472"/><circle cx="200" cy="120" r="110" fill="#fff" opacity=".35"/><ellipse cx="200" cy="226" rx="96" ry="12" fill="#141414" opacity=".15"/><rect x="122" y="210" width="156" height="18" rx="7" fill="#0b0b0b"/><rect x="134" y="30" width="132" height="186" rx="18" fill="#141414"/><g color="#F7F472"><use href="#star" x="148" y="52" width="20" height="20"/><use href="#star" x="169" y="52" width="20" height="20"/><use href="#star" x="190" y="52" width="20" height="20"/><use href="#star" x="211" y="52" width="20" height="20"/><use href="#star" x="232" y="52" width="20" height="20"/></g><text x="200" y="104" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="14" fill="#fff">Enjoyed your</text><text x="200" y="122" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="14" fill="#fff">visit?</text><use href="#waves" x="180" y="134" width="40" height="40" color="#F7F472"/><text x="200" y="196" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="600" font-size="10" fill="#cfcdbf">Tap to leave a review</text></svg></div>
-        <div class="body"><span class="tag">Pre-launch</span><h3>Google &amp; Tripadvisor Review Stands</h3><p>Counter stands, table tags and receipt cards that take happy customers straight to your Google or Tripadvisor review page while the experience is still fresh.</p><button class="btn" type="button" data-product="Google &amp; Tripadvisor reviews">Register Interest <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
-      </article>
-      <article class="card wide rv">
-        <div class="pic"><svg viewBox="0 0 400 260" role="img" aria-label="Mock-up of a black NFC business card resting on a yellow card"><rect width="400" height="260" fill="#141414"/><circle cx="330" cy="60" r="120" fill="#F7F472" opacity=".06"/><g transform="rotate(-9 200 130)"><rect x="86" y="68" width="220" height="128" rx="14" fill="#F7F472"/></g><g transform="rotate(5 210 140)"><rect x="104" y="80" width="220" height="128" rx="14" fill="#222" stroke="#3a3a3a" stroke-width="1.5"/><rect x="124" y="104" width="96" height="11" rx="5.5" fill="#fff"/><rect x="124" y="124" width="64" height="7" rx="3.5" fill="#8c8b82"/><rect x="124" y="172" width="72" height="7" rx="3.5" fill="#55544e"/><use href="#waves" x="262" y="104" width="40" height="40" color="#F7F472"/><text x="124" y="166" font-family="Archivo,sans-serif" font-weight="700" font-size="10" fill="#F7F472">Tap to save my details</text></g><circle cx="286" cy="128" r="34" fill="none" stroke="#FF6B4A" stroke-width="2.5" opacity=".8"/><circle cx="286" cy="128" r="52" fill="none" stroke="#FF6B4A" stroke-width="1.5" opacity=".4"/></svg></div>
-        <div class="body"><span class="tag">Pre-launch</span><h3>Smart Contact Cards</h3><p>Digital business cards that let people save your contact details, website and social media profiles with a tap. One card, always up to date.</p><button class="btn" type="button" data-product="Contact cards">Register Interest <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
-      </article>
-
-
-      <article class="card wide rv">
-        <div class="pic"><svg viewBox="0 0 400 260" role="img" aria-label="Mock-up of a wooden NFC welcome plaque on a wall"><rect width="400" height="260" fill="#EFEBD8"/><rect x="0" y="216" width="400" height="44" fill="#E2DCC2"/><path d="M300 216c0-40 10-70 30-90M318 216c2-30 14-54 34-66M300 170c-14-10-30-12-44-6" stroke="#6B8F4E" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="286" y="196" width="50" height="30" rx="6" fill="#C9734F"/><rect x="128" y="34" width="144" height="176" rx="72" fill="#B9845A"/><rect x="136" y="42" width="128" height="160" rx="64" fill="#C9935F"/><path d="M200 66 L226 86 V108 H174 V86Z" fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><text x="200" y="138" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#141414">Welcome</text><use href="#waves" x="186" y="146" width="28" height="28" color="#141414"/><text x="200" y="190" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="600" font-size="9.5" fill="#2a1e12">Wi-Fi · House guide</text></svg></div>
-        <div class="body"><span class="tag">Pre-launch</span><h3>Airbnb Smart Tags</h3><p>NFC welcome plaques for Wi-Fi details, guest guides, appliance instructions and checkout information.</p><button class="btn" type="button" data-product="Airbnb smart tags">Register Interest <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
-      </article>
-
-      <article class="card wide rv">
-        <div class="pic"><svg viewBox="0 0 400 260" role="img" aria-label="Mock-up of an NFC tag on a hotel room door with a guest information page on a phone"><rect width="400" height="260" fill="#1d1d1b"/><rect x="40" y="18" width="170" height="260" rx="6" fill="#2C2C29"/><rect x="56" y="36" width="138" height="90" rx="4" fill="none" stroke="#3a3a36" stroke-width="3"/><rect x="56" y="142" width="138" height="120" rx="4" fill="none" stroke="#3a3a36" stroke-width="3"/><circle cx="188" cy="150" r="7" fill="#9b9a90"/><rect x="92" y="60" width="66" height="78" rx="12" fill="#F7F472"/><text x="125" y="84" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="16" fill="#141414">214</text><use href="#waves" x="110" y="92" width="30" height="30" color="#141414"/><g transform="rotate(6 300 130)"><rect x="244" y="30" width="116" height="206" rx="20" fill="#0b0b0b"/><rect x="251" y="38" width="102" height="190" rx="14" fill="#fff"/><rect x="262" y="52" width="80" height="20" rx="10" fill="#F7F472"/><text x="302" y="66" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="9.5" fill="#141414">Welcome · 214</text><g font-family="Archivo,sans-serif" font-size="9" fill="#141414"><rect x="264" y="86" width="12" height="12" rx="3" fill="#F7F472"/><text x="282" y="95.5">Wi-Fi</text><rect x="264" y="108" width="12" height="12" rx="3" fill="#F7F472"/><text x="282" y="117.5">Breakfast</text><rect x="264" y="130" width="12" height="12" rx="3" fill="#F7F472"/><text x="282" y="139.5">Room service</text><rect x="264" y="152" width="12" height="12" rx="3" fill="#F7F472"/><text x="282" y="161.5">Local guide</text></g><rect x="262" y="186" width="80" height="24" rx="12" fill="#141414"/><text x="302" y="202" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="9.5" fill="#F7F472">Check-out info</text></g></svg></div>
-        <div class="body"><span class="tag">Pre-launch</span><h3>Hotel Smart Tags</h3><p>Room tags and in-room displays that open guest information, Wi-Fi, breakfast times, room service details and local guides with a tap.</p><button class="btn" type="button" data-product="Hotel smart tags">Register Interest <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
-      </article>
-
-
-
-    </div>
-  </div>
-</section>
-
-
-<!-- PRICING -->
-<section class="band" id="pricing" aria-labelledby="price-h" style="padding-top:0">
-  <div class="wrap">
-    <div class="price-head">
-      <div>
-        <h2 id="price-h" class="rv">Simple pricing.</h2>
-        <p class="lede rv">A one-off setup fee covers your products, and a small subscription keeps them live, updatable and tracked. Cancel any time.</p>
-      </div>
-      <div class="bill rv" role="group" aria-label="Billing period">
-        <button type="button" aria-pressed="true" data-bill="m">Monthly</button>
-        <button type="button" aria-pressed="false" data-bill="y">Yearly <small>2 months free</small></button>
-      </div>
-    </div>
-    <div class="plans">
-      <article class="plan rv"><h3>Reviews Starter</h3><p class="for">For cafés, salons and small shops</p><div class="amt"><b data-m="£9" data-y="£90">£9</b><span data-m=" / month" data-y=" / year"> / month</span></div><p class="setup"><b>£49</b> one-off setup, including your NFC products, programming and delivery</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>1 counter stand + 2 table tags</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Your own Google &amp; Tripadvisor review page</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Dashboard: taps and review clicks</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Change where tags go any time</span></li></ul><button class="btn btn-ghost" type="button" data-product="Google &amp; Tripadvisor reviews">Get started</button></article>
-      <article class="plan rv hl"><span class="flag">Best for busy venues</span><h3>Reviews Pro</h3><p class="for">For restaurants and busy venues</p><div class="amt"><b data-m="£19" data-y="£190">£19</b><span data-m=" / month" data-y=" / year"> / month</span></div><p class="setup"><b>£99</b> one-off setup, including your NFC products, programming and delivery</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Up to 10 stands and tags</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Automatic Google review tracking</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Stats for every table and stand</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Everything in Starter</span></li></ul><button class="btn btn-dark" type="button" data-product="Google &amp; Tripadvisor reviews">Get started</button></article>
-      <article class="plan rv"><h3>Contact Card</h3><p class="for">Per person</p><div class="amt"><b data-m="£4" data-y="£40">£4</b><span data-m=" / month" data-y=" / year"> / month</span></div><p class="setup"><b>£25</b> one-off setup, including your NFC products, programming and delivery</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Smart NFC contact card</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Digital profile with "Save contact"</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Update your details any time</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>See how often it's tapped</span></li></ul><button class="btn btn-ghost" type="button" data-product="Contact cards">Get started</button></article>
-      <article class="plan rv"><h3>Airbnb Smart Tag</h3><p class="for">Per property</p><div class="amt"><b data-m="£7" data-y="£70">£7</b><span data-m=" / month" data-y=" / year"> / month</span></div><p class="setup"><b>£39</b> one-off setup, including your NFC products, programming and delivery</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>NFC welcome plaque</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Guest guide: Wi-Fi, check-in, house rules</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Update for every guest, no reprinting</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>See how often guests use it</span></li></ul><button class="btn btn-ghost" type="button" data-product="Airbnb smart tags">Get started</button></article>
-      <article class="plan rv"><h3>Hotel Smart Tags</h3><p class="for">Priced by number of rooms</p><div class="amt"><b>from £2</b><span>per room / month</span></div><p class="setup">Exact price depends on your number of rooms</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Room tags from £5 each</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Guest info, Wi-Fi and local guides</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Updates across every room at once</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Bulk setup done for you</span></li></ul><button class="btn btn-ghost" type="button" data-product="Hotel smart tags">Get a quote</button></article>
-      <article class="plan rv"><h3>Something custom?</h3><p class="for">Events, retail, trades or your own idea</p><div class="amt"><b>Let's talk</b><span></span></div><p class="setup">Every custom project gets its own quote</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Tell us what you'd like to tap into</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>We'll suggest the right products</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Clear quote, no obligation</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Built and set up for you</span></li></ul><button class="btn btn-ghost" type="button" data-product="Other">Get in touch</button></article>
-    </div>
-    <p class="price-note rv">All prices in GBP. Need several products or locations? <a href="#register">Ask us for a bundle price</a>.</p>
+    <div><h2 class="rv">Ready to see what we make?</h2><p class="lede rv" style="margin-top:10px">Review stands, Airbnb and hotel smart tags, with simple pricing.</p></div>
+    <div class="acts rv"><a class="btn btn-dark" href="products.html">Our products <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn btn-ghost" href="pricing.html">See pricing</a></div>
   </div>
 </section>
 
@@ -594,7 +247,6 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
           <fieldset class="chips full" id="r-products">
             <legend>Which products interest you?</legend>
             <label class="chip"><input type="checkbox" name="products" value="Google &amp; Tripadvisor reviews"><span>Google &amp; Tripadvisor reviews</span></label>
-            <label class="chip"><input type="checkbox" name="products" value="Contact cards"><span>Contact cards</span></label>
             <label class="chip"><input type="checkbox" name="products" value="Airbnb smart tags"><span>Airbnb smart tags</span></label>
             <label class="chip"><input type="checkbox" name="products" value="Hotel smart tags"><span>Hotel smart tags</span></label>
             <label class="chip"><input type="checkbox" name="products" value="Other"><span>Other</span></label>
@@ -625,7 +277,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
       <details><summary>Will NFC work with iPhones and Android phones?</summary><div class="ans"><p>Yes, most modern smartphones support NFC, although compatibility and how to scan can vary by device.</p><p>On recent iPhones, tags are read automatically when the screen is on: hold the top edge of the phone near the tag. Some older iPhones need the NFC Tag Reader in Control Centre. On Android, NFC may need switching on in settings, and the reader is usually in the middle of the phone's back.</p></div></details>
       <details><summary>Can I update the information after a tag has been programmed?</summary><div class="ans"><p>Often, yes. When a tag points to a web page that you can edit, you can change the content behind it (a new review link, Wi-Fi password or web page) without replacing the product. Tags can also be reprogrammed unless they've been locked. We'll talk you through the best option for your use.</p></div></details>
       <details><summary>Can you create custom NFC products for my business?</summary><div class="ans"><p>That's exactly what we want to hear about. Tell us your idea in the <a href="#register">interest form</a> and we'll explore what's possible.</p></div></details>
-      <details><summary>How much do your products cost?</summary><div class="ans"><p>Each product has a one-off setup fee, which covers the product itself, programming and delivery, plus a small monthly or yearly subscription. See <a href="#pricing">our pricing</a>, or <a href="#register">get in touch</a> for a quote on hotels, bundles or custom projects.</p></div></details>
+      <details><summary>How much do your products cost?</summary><div class="ans"><p>Each product has a one-off setup fee, which covers the product itself, programming and delivery, plus a small monthly or yearly subscription. See <a href="pricing.html">our pricing</a>, or <a href="#register">get in touch</a> for a quote on hotels, bundles or custom projects.</p></div></details>
       <details><summary>When will products be available?</summary><div class="ans"><p>We're preparing for launch now. <a href="#register">Register your interest</a> to be among the first to hear when each product becomes available.</p></div></details>
     </div>
   </div>
@@ -640,7 +292,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
         <img class="wm" src="assets/wordmark-light.png" alt="What's Tappenin'?" width="170" height="62">
         <p class="sl">One tap. Endless possibilities.</p>
       </div>
-      <div><h4>Explore</h4><ul><li><a href="#what-we-do">What We Do</a></li><li><a href="#products">Products</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#about">About</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#what-we-do">What We Do</a></li><li><a href="products.html">Products</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="#about">About</a></li></ul></div>
       <div><h4>Get in touch</h4><ul><li><a href="#register">Get in touch</a></li><li data-portal-li hidden><a data-portal href="#">Customer sign in</a></li><li><a href="#faq">FAQ</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="privacy.html#cookies">Cookies</a></li><li><a href="terms.html">Website terms</a></li></ul></div>
     </div>
     <p class="legal" data-legal="identity"></p>
@@ -650,136 +302,6 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 
 <script src="config.js"></script>
 <script src="legal.js"></script>
-<script>
-{
-  const CFG = window.WT_CONFIG || {formEndpoint:"",contactEmail:"",social:{}};
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  $('#yr').textContent = new Date().getFullYear();
-
-  /* header */
-  const hdr = $('.hdr'), burger = $('.burger');
-  const onScroll = () => hdr.classList.toggle('stuck', scrollY > 8);
-  addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  const setMenu = open => { hdr.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
-  burger.addEventListener('click', () => setMenu(!hdr.classList.contains('open')));
-  $$('#nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-
-  /* reveal */
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'}) : null;
-  $$('.rv').forEach((el, i) => { if (io) { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); } else el.classList.add('in'); });
-
-  /* product buttons preselect interest */
-  $$('[data-product]').forEach(b => b.addEventListener('click', () => {
-    const box = $(`#r-products input[value="${b.dataset.product}"]`);
-    if (box) box.checked = true;
-    $('#register').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-    setTimeout(() => $('#r-name').focus({preventScroll:true}), 600);
-  }));
-
-  /* pricing monthly / yearly */
-  $$('[data-bill]').forEach(b => b.addEventListener('click', () => {
-    const k = b.dataset.bill;
-    $$('[data-bill]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    $$('.plan [data-m]').forEach(el => { el.textContent = el.dataset[k]; });
-  }));
-
-  /* customer sign-in link from config */
-  const portal = (CFG.portalUrl || '').trim();
-  if (/^https:\/\//i.test(portal)) {
-    $$('[data-portal]').forEach(a => { a.href = portal; a.closest('[hidden]') && a.closest('[hidden]').removeAttribute('hidden'); a.removeAttribute('hidden'); });
-  }
-
-  /* contact details + socials from config */
-  const icons = {
-    instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
-    facebook:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>',
-    tiktok:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.3 1.7 3.8 4 4v3.3c-1.5 0-2.8-.4-4-1.2V15a6 6 0 1 1-6-6v3.4a2.6 2.6 0 1 0 2.6 2.6V3z"/></svg>',
-    linkedin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4v11H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.8v1.6c.6-1 1.9-1.9 3.7-1.9 3.4 0 4.5 2 4.5 5.3V20h-4v-5.3c0-1.4-.3-2.6-1.8-2.6s-2.2 1.1-2.2 2.6V20h-4z"/></svg>',
-    x:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.5 5.9zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg>'
-  };
-  const names = {instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',linkedin:'LinkedIn',x:'X'};
-  const safeUrl = u => /^https:\/\//i.test(u) ? u : '';
-  const email = (CFG.contactEmail || '').trim();
-  const validEmail = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(email);
-  const socials = Object.entries(CFG.social || {}).filter(([k, u]) => icons[k] && safeUrl(u || ''));
-  let html = '';
-  if (validEmail) html += `<a class="crow" href="mailto:${esc(email)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span><small>Email us</small><b>${esc(email)}</b></span></a>`;
-  else html += `<p class="setup-hint">Business email will appear here once it's added in <code>config.js</code>.</p>`;
-  const phone = (CFG.phone || '').trim();
-  if (phone) html += `<a class="crow" href="tel:${esc(phone.replace(/[^\d+]/g,''))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small>Call us</small><b>${esc(phone)}</b></span></a>`;
-  if (socials.length) html += `<div class="socials" aria-label="Social media">${socials.map(([k, u]) => `<a href="${esc(safeUrl(u))}" rel="noopener" target="_blank" aria-label="What's Tappenin'? on ${names[k]}">${icons[k]}</a>`).join('')}</div>`;
-  else html += `<p class="setup-hint">Social media links will appear here once they're added in <code>config.js</code>.</p>`;
-  $('#cinfo').innerHTML = html;
-
-  /* forms */
-  const endpoint = (CFG.formEndpoint || '').trim();
-  const fallback = validEmail ? ` You can also email us at ${esc(email)}.` : '';
-  const showStatus = (box, cls, msg) => { const s = $('[data-status]', box); s.className = 'status show ' + cls; s.innerHTML = msg; };
-  if (!endpoint) $$('.form').forEach(box => showStatus(box, 'setup', '<b>Setup needed:</b> this form isn\'t connected to a lead service yet, so messages can\'t be sent or saved. Add your form endpoint in <code>config.js</code> (see SETUP.md).'));
-
-  const fieldErr = (el, msg) => {
-    const host = el.closest('.fgrid > div, fieldset, .consent') || el.parentElement;
-    let e = host.querySelector('.err');
-    if (!msg) { if (e) e.remove(); el.removeAttribute('aria-invalid'); return; }
-    if (!e) { e = document.createElement('p'); e.className = 'err'; e.id = (el.id || el.name) + '-err'; host.appendChild(e); }
-    e.textContent = msg; el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', e.id);
-  };
-  const validate = form => {
-    let first = null;
-    $$('input[required],select[required],textarea[required]', form).forEach(el => {
-      let msg = '';
-      if (el.type === 'checkbox' && !el.checked) msg = 'Please tick this box to confirm you\'ve read how we\'ll use your details.';
-      else if (el.type !== 'checkbox' && !el.value.trim()) msg = 'This field is required.';
-      else if (el.type === 'email' && !el.checkValidity()) msg = 'Please enter a valid email address.';
-      fieldErr(el, msg); if (msg && !first) first = el;
-    });
-    const group = $('#r-products', form);
-    if (group) {
-      const any = $$('input', group).some(i => i.checked);
-      const anchor = $('input', group);
-      fieldErr(anchor, any ? '' : 'Please choose at least one option.');
-      if (!any && !first) first = anchor;
-    }
-    if (first) first.focus();
-    return !first;
-  };
-  $$('form').forEach(f => f.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid')) fieldErr(e.target, ''); }));
-
-  const success = {
-    'reg-form': ['Thanks for your interest in What\'s Tappenin\'?! We\'ll be in touch soon.', 'Keep an eye on your inbox.'],
-    'contact-form': ['Thanks for your message!', 'We\'ll get back to you as soon as we can.']
-  };
-
-  $$('#reg-form, #contact-form').forEach(form => form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const box = form.closest('.form');
-    if (!validate(form)) return;
-    if (!endpoint) { showStatus(box, 'setup', '<b>Not sent.</b> This form isn\'t connected yet, so nothing was saved. The site owner needs to add a form endpoint in <code>config.js</code>.'); box.scrollIntoView({block:'nearest'}); return; }
-    if ($('[name=company_website]', form).value) return; // bot
-    const btn = $('.submit', form), label = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Sending…';
-    const data = new FormData(form);
-    if (form.id === 'reg-form') data.set('products', data.getAll('products').join(', '));
-    data.set('marketing_consent', data.get('marketing_consent') ? 'yes' : 'no');
-    data.set('submitted_at', new Date().toISOString());
-    try {
-      const isNetlify = endpoint === '/';
-      const res = await fetch(endpoint, isNetlify
-        ? {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(data).toString()}
-        : {method:'POST', headers:{Accept:'application/json'}, body:data});
-      if (!res.ok) throw new Error(res.status);
-      const [h, p] = success[form.id];
-      box.innerHTML = `<div class="done" role="status" tabindex="-1"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`;
-      $('.done', box).focus();
-    } catch (err) {
-      showStatus(box, 'bad', '<b>Sorry, that didn\'t send.</b> Please check your connection and try again.' + fallback);
-      btn.disabled = false; btn.textContent = label;
-    }
-  }));
-}
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
