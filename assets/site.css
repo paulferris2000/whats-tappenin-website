@@ -278,9 +278,9 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .contact{background:var(--soft)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .cinfo{display:grid;gap:14px;margin-top:30px}
-.crow{display:flex;gap:14px;align-items:center;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.crow{display:flex;gap:14px;align-items:center;padding:18px;border-radius:18px;background:#FFFFFF;color:#141414;border:1px solid rgba(20,20,20,.12);text-decoration:none;color-scheme:light}
 .crow svg{width:24px;height:24px;flex:none}
-.crow small{display:block;color:var(--muted);font-size:13.5px}
+.crow small{display:block;color:#5d5d55;font-size:13.5px}
 .crow b{overflow-wrap:anywhere}
 .socials{display:flex;flex-wrap:wrap;gap:10px}
 .socials a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:var(--y);transition:transform .2s}
