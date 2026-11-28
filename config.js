@@ -35,7 +35,7 @@ window.WT_CONFIG = {
      Fill in the section that matches how your business is set up.   */
   legal: {
     // "sole_trader", "partnership" or "limited_company"
-    businessType: "",
+    businessType: "sole_trader",
 
     // SOLE TRADER / PARTNERSHIP: your own full name(s), e.g. "Jane Smith"
     ownerName: "",
@@ -59,6 +59,6 @@ window.WT_CONFIG = {
     marketingProvider: "",                       // e.g. "MailerLite (EU)" – leave empty if none
 
     // Date you last updated the privacy policy and terms, e.g. "1 December 2026"
-    policyDate: ""
+    policyDate: "28 November 2026"
   }
 };
