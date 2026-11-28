@@ -1,0 +1,64 @@
+/*
+  What's Tappenin'? — site settings
+  ------------------------------------------------------------
+  This is the only file you need to edit to go live.
+  See SETUP.md for step-by-step instructions.
+*/
+window.WT_CONFIG = {
+  // Where form submissions are sent. Leave empty until connected.
+  // Formspree example:   "https://formspree.io/f/abcdwxyz"
+  // Netlify Forms:       "/"   (only when the site is hosted on Netlify)
+  formEndpoint: "",
+
+  // Where the "Sign in" button goes: your customer portal's sign-in page,
+  // e.g. "https://app.yourdomain.co.uk/login". Leave empty to hide the button.
+  portalUrl: "https://app.whatstappenin.com/login",
+
+  // Your public business email, e.g. "hello@yourdomain.co.uk".
+  // UK law requires a business website to show an email address.
+  contactEmail: "",
+
+  // Optional phone number, e.g. "028 9000 0000". Leave empty to hide.
+  phone: "",
+
+  // Full profile URLs. Empty ones are hidden.
+  social: {
+    instagram: "",
+    facebook: "",
+    tiktok: "",
+    linkedin: "",
+    x: ""
+  },
+
+  /* ---------------- LEGAL DETAILS (required by law) ----------------
+     Shown in the website footer, the privacy policy and the terms.
+     Fill in the section that matches how your business is set up.   */
+  legal: {
+    // "sole_trader", "partnership" or "limited_company"
+    businessType: "",
+
+    // SOLE TRADER / PARTNERSHIP: your own full name(s), e.g. "Jane Smith"
+    ownerName: "",
+
+    // LIMITED COMPANY: full registered name incl. "Ltd", and Companies House number
+    companyName: "",       // e.g. "Tappenin Ltd"
+    companyNumber: "",     // Northern Ireland companies start "NI", e.g. "NI712345"
+
+    // Geographic business address (a PO Box isn't enough).
+    // Limited companies: use the registered office address.
+    address: "",           // e.g. "Unit 1, Example Street, Belfast, BT1 1AA"
+
+    // Only if VAT registered, e.g. "GB123456789"
+    vatNumber: "",
+
+    // ICO data protection fee registration number, e.g. "ZB123456"
+    icoNumber: "",
+
+    // Services that process form data for you (shown in the privacy policy)
+    formProvider: "Formspree, Inc. (USA)",      // or "Netlify, Inc. (USA)"
+    marketingProvider: "",                       // e.g. "MailerLite (EU)" – leave empty if none
+
+    // Date you last updated the privacy policy and terms, e.g. "1 December 2026"
+    policyDate: ""
+  }
+};
