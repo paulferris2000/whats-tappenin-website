@@ -180,6 +180,34 @@ p{margin:0}
 @media(max-width:1000px){.sol-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.sol-grid{grid-template-columns:1fr}}
 
+/* pricing */
+.price-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.bill{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.bill button{font:700 15px/1 var(--wide);border:0;background:transparent;color:var(--ink);padding:11px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.bill button[aria-pressed=true]{background:var(--k);color:var(--y)}
+.bill small{font-weight:600;color:var(--coral);margin-left:4px}
+.bill button[aria-pressed=true] small{color:var(--y);opacity:.8}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;position:relative}
+.plan.hl{border:2px solid var(--k);box-shadow:0 24px 48px -30px rgba(0,0,0,.45)}
+.plan .flag{position:absolute;top:-13px;left:24px;background:var(--y);color:var(--k);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;border:2px solid var(--k)}
+.plan h3{font-size:22px}
+.plan .for{color:var(--muted);font-size:15px;margin-top:-6px}
+.plan .amt{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.plan .amt b{font-size:44px;font-weight:800;font-stretch:118%;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.plan .amt span{color:var(--muted);font-size:15px;white-space:nowrap}
+.plan .setup{font-size:14.5px;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.plan .setup b{color:var(--ink)}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;flex:1}
+.plan li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15px}
+.plan li svg{width:20px;height:20px;margin-top:2px}
+.plan .btn{align-self:stretch;min-height:48px;font-size:15px}
+.plan .btn.btn-ghost{color:var(--ink);border-color:var(--ink)}
+.plan .btn.btn-ghost:hover{background:var(--k);color:var(--y);border-color:var(--k)}
+.price-note{color:var(--muted);font-size:14px;margin-top:22px}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.plans{grid-template-columns:1fr}.plan .amt b{font-size:38px}}
+
 /* about */
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:start}
 .quote{font-size:clamp(19px,1.8vw,23px);line-height:1.45;font-weight:600;font-stretch:108%;letter-spacing:-.01em}
@@ -315,6 +343,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
         <li><a href="#top">Home</a></li>
         <li><a href="#what-we-do">What We Do</a></li>
         <li><a href="#products">Products</a></li>
+        <li><a href="#pricing">Pricing</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#register">Contact</a></li>
         <li class="m-signin" hidden><a data-portal href="#">Customer sign in</a></li>
@@ -489,6 +518,31 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 </section>
 
 
+<!-- PRICING -->
+<section class="band" id="pricing" aria-labelledby="price-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="price-head">
+      <div>
+        <h2 id="price-h" class="rv">Simple pricing.</h2>
+        <p class="lede rv">A one-off setup fee covers your products, and a small subscription keeps them live, updatable and tracked. Cancel any time.</p>
+      </div>
+      <div class="bill rv" role="group" aria-label="Billing period">
+        <button type="button" aria-pressed="true" data-bill="m">Monthly</button>
+        <button type="button" aria-pressed="false" data-bill="y">Yearly <small>2 months free</small></button>
+      </div>
+    </div>
+    <div class="plans">
+      <article class="plan rv"><h3>Reviews Starter</h3><p class="for">For cafés, salons and small shops</p><div class="amt"><b data-m="£9" data-y="£90">£9</b><span data-m=" / month" data-y=" / year"> / month</span></div><p class="setup"><b>£49</b> one-off setup, including your NFC products, programming and delivery</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>1 counter stand + 2 table tags</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Your own Google &amp; Tripadvisor review page</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Dashboard: taps and review clicks</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Change where tags go any time</span></li></ul><button class="btn btn-ghost" type="button" data-product="Google &amp; Tripadvisor reviews">Get started</button></article>
+      <article class="plan rv hl"><span class="flag">Best for busy venues</span><h3>Reviews Pro</h3><p class="for">For restaurants and busy venues</p><div class="amt"><b data-m="£19" data-y="£190">£19</b><span data-m=" / month" data-y=" / year"> / month</span></div><p class="setup"><b>£99</b> one-off setup, including your NFC products, programming and delivery</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Up to 10 stands and tags</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Automatic Google review tracking</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Stats for every table and stand</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Everything in Starter</span></li></ul><button class="btn btn-dark" type="button" data-product="Google &amp; Tripadvisor reviews">Get started</button></article>
+      <article class="plan rv"><h3>Contact Card</h3><p class="for">Per person</p><div class="amt"><b data-m="£4" data-y="£40">£4</b><span data-m=" / month" data-y=" / year"> / month</span></div><p class="setup"><b>£25</b> one-off setup, including your NFC products, programming and delivery</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Smart NFC contact card</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Digital profile with "Save contact"</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Update your details any time</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>See how often it's tapped</span></li></ul><button class="btn btn-ghost" type="button" data-product="Contact cards">Get started</button></article>
+      <article class="plan rv"><h3>Airbnb Smart Tag</h3><p class="for">Per property</p><div class="amt"><b data-m="£7" data-y="£70">£7</b><span data-m=" / month" data-y=" / year"> / month</span></div><p class="setup"><b>£39</b> one-off setup, including your NFC products, programming and delivery</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>NFC welcome plaque</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Guest guide: Wi-Fi, check-in, house rules</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Update for every guest, no reprinting</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>See how often guests use it</span></li></ul><button class="btn btn-ghost" type="button" data-product="Airbnb smart tags">Get started</button></article>
+      <article class="plan rv"><h3>Hotel Smart Tags</h3><p class="for">Priced by number of rooms</p><div class="amt"><b>from £2</b><span>per room / month</span></div><p class="setup">Exact price depends on your number of rooms</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Room tags from £5 each</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Guest info, Wi-Fi and local guides</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Updates across every room at once</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Bulk setup done for you</span></li></ul><button class="btn btn-ghost" type="button" data-product="Hotel smart tags">Get a quote</button></article>
+      <article class="plan rv"><h3>Something custom?</h3><p class="for">Events, retail, trades or your own idea</p><div class="amt"><b>Let's talk</b><span></span></div><p class="setup">Every custom project gets its own quote</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Tell us what you'd like to tap into</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>We'll suggest the right products</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Clear quote, no obligation</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Built and set up for you</span></li></ul><button class="btn btn-ghost" type="button" data-product="Other">Get in touch</button></article>
+    </div>
+    <p class="price-note rv">All prices in GBP. Need several products or locations? <a href="#register">Ask us for a bundle price</a>.</p>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section class="band about" id="about" aria-labelledby="about-h">
   <div class="wrap">
@@ -571,7 +625,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
       <details><summary>Will NFC work with iPhones and Android phones?</summary><div class="ans"><p>Yes, most modern smartphones support NFC, although compatibility and how to scan can vary by device.</p><p>On recent iPhones, tags are read automatically when the screen is on: hold the top edge of the phone near the tag. Some older iPhones need the NFC Tag Reader in Control Centre. On Android, NFC may need switching on in settings, and the reader is usually in the middle of the phone's back.</p></div></details>
       <details><summary>Can I update the information after a tag has been programmed?</summary><div class="ans"><p>Often, yes. When a tag points to a web page that you can edit, you can change the content behind it (a new review link, Wi-Fi password or web page) without replacing the product. Tags can also be reprogrammed unless they've been locked. We'll talk you through the best option for your use.</p></div></details>
       <details><summary>Can you create custom NFC products for my business?</summary><div class="ans"><p>That's exactly what we want to hear about. Tell us your idea in the <a href="#register">interest form</a> and we'll explore what's possible.</p></div></details>
-      <details><summary>How much do your products cost?</summary><div class="ans"><p>We're finalising pricing ahead of launch. <a href="#register">Register your interest</a> and we'll share pricing with you first, along with options to suit your business.</p></div></details>
+      <details><summary>How much do your products cost?</summary><div class="ans"><p>Each product has a one-off setup fee, which covers the product itself, programming and delivery, plus a small monthly or yearly subscription. See <a href="#pricing">our pricing</a>, or <a href="#register">get in touch</a> for a quote on hotels, bundles or custom projects.</p></div></details>
       <details><summary>When will products be available?</summary><div class="ans"><p>We're preparing for launch now. <a href="#register">Register your interest</a> to be among the first to hear when each product becomes available.</p></div></details>
     </div>
   </div>
@@ -586,7 +640,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
         <img class="wm" src="assets/wordmark-light.png" alt="What's Tappenin'?" width="170" height="62">
         <p class="sl">One tap. Endless possibilities.</p>
       </div>
-      <div><h4>Explore</h4><ul><li><a href="#what-we-do">What We Do</a></li><li><a href="#products">Products</a></li><li><a href="#about">About</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#what-we-do">What We Do</a></li><li><a href="#products">Products</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#about">About</a></li></ul></div>
       <div><h4>Get in touch</h4><ul><li><a href="#register">Get in touch</a></li><li data-portal-li hidden><a data-portal href="#">Customer sign in</a></li><li><a href="#faq">FAQ</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="privacy.html#cookies">Cookies</a></li><li><a href="terms.html">Website terms</a></li></ul></div>
     </div>
     <p class="legal" data-legal="identity"></p>
@@ -623,6 +677,13 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
     if (box) box.checked = true;
     $('#register').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
     setTimeout(() => $('#r-name').focus({preventScroll:true}), 600);
+  }));
+
+  /* pricing monthly / yearly */
+  $$('[data-bill]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.bill;
+    $$('[data-bill]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    $$('.plan [data-m]').forEach(el => { el.textContent = el.dataset[k]; });
   }));
 
   /* customer sign-in link from config */
