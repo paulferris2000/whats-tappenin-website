@@ -16,7 +16,7 @@ window.WT_CONFIG = {
 
   // Your public business email, e.g. "hello@yourdomain.co.uk".
   // UK law requires a business website to show an email address.
-  contactEmail: "",
+  contactEmail: "info@whatstappenin.com",
 
   // Optional phone number, e.g. "028 9000 0000". Leave empty to hide.
   phone: "",
