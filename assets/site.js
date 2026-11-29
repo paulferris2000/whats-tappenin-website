@@ -133,3 +133,16 @@
     }
   }));
 }
+
+/* demo video: play silently while on screen; leave the controls for people who prefer less motion */
+(() => {
+  const vids = document.querySelectorAll('video[data-demo]');
+  if (!vids.length) return;
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { v.play().catch(() => { v.controls = true; }); } else v.pause();
+  }), { threshold: .35 });
+  vids.forEach(v => { v.controls = false; v.muted = true; io.observe(v); });
+})();

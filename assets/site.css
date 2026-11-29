@@ -326,3 +326,14 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:inherit!import
 .more .acts{display:flex;flex-wrap:wrap;gap:12px}
 .more .btn-ghost{color:var(--ink);border-color:var(--ink)}
 .nav a[aria-current=page]{background:rgba(0,0,0,.1)}
+
+/* see it in action (demo video) */
+.demo .lede{max-width:62ch}
+.demo-frame{margin-top:clamp(28px,4vw,44px);border-radius:var(--r);overflow:hidden;background:#F6F5EE;box-shadow:0 40px 80px -40px rgba(20,20,20,.45),0 0 0 1px var(--line)}
+.demo-video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+@media(max-width:600px){.demo-video{aspect-ratio:4/5}}
+.demo-points{list-style:none;margin:clamp(24px,3vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px}
+.demo-points li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5;color:var(--muted)}
+.demo-points strong{color:var(--ink)}
+.demo-points svg{width:24px;height:24px;flex:none;margin-top:2px}
+@media(max-width:860px){.demo-points{grid-template-columns:1fr}}
