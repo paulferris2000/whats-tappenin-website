@@ -30,7 +30,7 @@
     $('#register').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
     setTimeout(() => $('#r-name').focus({preventScroll:true}), 600);
   }));
-  try { const p = new URLSearchParams(location.search).get('product'); if (p) tickProduct(p); } catch (e) {}
+  try { const p = new URLSearchParams(location.search).get('product'); if (p) { tickProduct(p); const m = $('#r-msg'); if (m && !m.value) m.value = `I'm interested in: ${p}`; } } catch (e) {}
 
   /* pricing monthly / yearly */
   $$('[data-bill]').forEach(b => b.addEventListener('click', () => {
@@ -102,7 +102,7 @@
   $$('form').forEach(f => f.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid')) fieldErr(e.target, ''); }));
 
   const success = {
-    'reg-form': ['Thanks for your interest in What\'s Tappenin\'?! We\'ll be in touch soon.', 'Keep an eye on your inbox.'],
+    'reg-form': ['Thanks! We\'ll be in touch soon to arrange your free pilot.', 'Usually within a day. Keep an eye on your inbox.'],
     'contact-form': ['Thanks for your message!', 'We\'ll get back to you as soon as we can.']
   };
 
@@ -117,6 +117,8 @@
     const data = new FormData(form);
     if (form.id === 'reg-form') data.set('products', data.getAll('products').join(', '));
     data.set('marketing_consent', data.get('marketing_consent') ? 'yes' : 'no');
+    const ph = String(data.get('phone') || '').trim();
+    if (ph) data.set('message', `Phone: ${ph}\n${data.get('message') || ''}`.trim());
     data.set('submitted_at', new Date().toISOString());
     try {
       const isNetlify = endpoint === '/';
@@ -132,4 +134,14 @@
       btn.disabled = false; btn.textContent = label;
     }
   }));
+
+  /* sticky "Get a free pilot" button on phones: hidden at the top and once the form is on screen */
+  const sticky = $('.stickycta'), reg = $('#register');
+  if (sticky && reg) {
+    sticky.removeAttribute('hidden');
+    let formSeen = false;
+    const upd = () => sticky.classList.toggle('away', scrollY < 520 || formSeen);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { formSeen = es[0].isIntersecting; upd(); }, { rootMargin: '0px 0px -10% 0px' }).observe(reg);
+    addEventListener('scroll', upd, { passive: true }); upd();
+  }
 }
