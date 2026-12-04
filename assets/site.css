@@ -418,3 +418,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:inherit!import
   .dash .lede{display:none}
   .dash .perks{margin-top:18px;gap:8px}.dash .perks li{font-size:15px}
 }
+/* ticker: real brand logos */
+.ticker .ic{background:#fff}
+.ticker .ic.brand svg{fill:var(--c)}
+.ticker .ic:not(.brand){color:var(--k)}
