@@ -412,7 +412,6 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:inherit!import
   .band{padding:56px 0}
 }
 @media(max-width:640px){
-  .tapopens .to-visual{display:none}
   .reg .perks{display:none}
   .reg .lede{margin-top:12px}
   .dash .lede{display:none}
@@ -422,3 +421,11 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:inherit!import
 .ticker .ic{background:#fff}
 .ticker .ic.brand svg{fill:var(--c)}
 .ticker .ic:not(.brand){color:var(--k)}
+/* phones: show the example page between the intro and the feature cards */
+@media(max-width:1000px){
+  .tapopens .to-text{display:contents}
+  .tapopens .wrap{gap:0}
+  .tapopens .to-text>*:not(.feats){order:1}
+  .tapopens .to-visual{order:2;margin:28px 0 6px}
+  .tapopens .feats{order:3}
+}
