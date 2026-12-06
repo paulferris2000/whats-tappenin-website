@@ -350,6 +350,16 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:inherit!import
 .mp-btn{display:block;text-align:center;border:2px solid #141414;border-radius:12px;padding:10px 8px;font-size:13.5px;font-weight:700;background:#fff}
 .mp-btn.dark{background:#141414;color:var(--y)}
 .mp-follow{text-align:center;font-size:11.5px;font-weight:700;color:#55554C;margin-top:8px;text-transform:uppercase;letter-spacing:.06em}
+/* example customer brand: Willow & Crumb (made up) */
+.mp-brand .mp-screen{background:#FBF7EE}
+.mp-brand .mp-hero{background:#2E4A3F;color:#F6EFE2}
+.mp-brand .mp-logo{background:#F6EFE2;width:58px;height:58px}
+.mp-brand .mp-hero b{font-family:Georgia,'Times New Roman',serif;font-stretch:normal;font-weight:700;font-size:21px;letter-spacing:0}
+.mp-brand .mp-hero small{color:#D7E2DA}
+.mp-brand .mp-stars{color:#D99A2B}
+.mp-brand .mp-btn{border-color:#2E4A3F;color:#2E4A3F;background:#FFFDF8}
+.mp-brand .mp-btn.dark{background:#2E4A3F;color:#F6EFE2}
+.mp-brand .mp-follow{color:#4F6B5F}
 .mp-soc{display:flex;justify-content:center;gap:10px}.mp-soc span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff}
 
 /* how it works */
