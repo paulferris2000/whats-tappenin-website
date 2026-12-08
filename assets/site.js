@@ -74,7 +74,7 @@
   if (!endpoint) $$('.form').forEach(box => showStatus(box, 'setup', '<b>Setup needed:</b> this form isn\'t connected to a lead service yet, so messages can\'t be sent or saved. Add your form endpoint in <code>config.js</code> (see SETUP.md).'));
 
   const fieldErr = (el, msg) => {
-    const host = el.closest('.fgrid > div, fieldset, .consent') || el.parentElement;
+    const host = el.closest('.fgrid > div, .fld, fieldset, .consent') || el.parentElement;
     let e = host.querySelector('.err');
     if (!msg) { if (e) e.remove(); el.removeAttribute('aria-invalid'); return; }
     if (!e) { e = document.createElement('p'); e.className = 'err'; e.id = (el.id || el.name) + '-err'; host.appendChild(e); }
@@ -134,6 +134,56 @@
       btn.disabled = false; btn.textContent = label;
     }
   }));
+
+  /* pilot sign-up as a step-by-step flow (without JS it stays a plain form) */
+  const flow = $('#flow');
+  if (flow) {
+    const form = flow.closest('form'), steps = $$('.step', flow), total = steps.length;
+    const top = $('.flow-top', flow), bar = $('.flow-bar i', flow), count = $('.flow-count', flow);
+    const next = $('.next', flow), submit = $('.submit', flow), back = $('.flow-back', flow);
+    flow.classList.add('on');
+    [top, $('.flow-bar', flow), next].forEach(el => el.hidden = false);
+    let cur = 0;
+    const first = s => s.split(/\s+/)[0];
+    const show = (i, focus) => {
+      cur = Math.max(0, Math.min(total - 1, i));
+      steps.forEach((st, n) => { st.hidden = n !== cur; });
+      const last = cur === total - 1;
+      next.hidden = last; submit.hidden = !last;
+      back.style.visibility = cur ? 'visible' : 'hidden';
+      count.textContent = `Step ${cur + 1} of ${total}`;
+      bar.style.width = `${(cur + 1) / total * 100}%`;
+      const biz = $('#r-biz').value.trim(), nm = $('#r-name').value.trim();
+      $('[data-hi]', flow).textContent = biz ? `${biz}, love it.` : 'Lovely.';
+      $('[data-name]', flow).textContent = nm ? `Nice to meet you, ${first(nm)}.` : 'Nice to meet you.';
+      if (focus) {
+        const f = $('input:not([type=radio]):not([type=checkbox]),textarea', steps[cur]) || $('input', steps[cur]);
+        if (f) f.focus({preventScroll: true});
+      }
+    };
+    const ok = i => {
+      let bad = null;
+      $$('input[required]', steps[i]).forEach(el => {
+        const msg = !el.value.trim() ? 'This one\'s needed so we can reply.' : (el.type === 'email' && !el.checkValidity() ? 'Please check your email address.' : '');
+        fieldErr(el, msg); if (msg && !bad) bad = el;
+      });
+      if (bad) bad.focus();
+      return !bad;
+    };
+    const go = () => { if (ok(cur)) show(cur + 1, true); };
+    next.addEventListener('click', go);
+    back.addEventListener('click', () => show(cur - 1, true));
+    $$('input[type=radio]', flow).forEach(r => r.addEventListener('change', () => setTimeout(() => show(cur + 1, true), 220)));
+    form.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && cur < total - 1) { e.preventDefault(); go(); }
+    });
+    /* if the final check finds a gap, jump back to that step */
+    form.addEventListener('submit', () => {
+      const bad = $$('input[required]', form).find(el => !el.value.trim() || !el.checkValidity());
+      if (bad) { show(steps.indexOf(bad.closest('.step')), false); ok(cur); }
+    }, true);
+    show(0, false);
+  }
 
   /* sticky "Get a free pilot" button on phones: hidden at the top and once the form is on screen */
   const sticky = $('.stickycta'), reg = $('#register');
