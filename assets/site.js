@@ -138,7 +138,7 @@
   /* pilot sign-up as a step-by-step flow (without JS it stays a plain form) */
   const flow = $('#flow');
   if (flow) {
-    const form = flow.closest('form'), steps = $$('.step', flow), total = steps.length;
+    const form = flow.closest('form'), steps = $$('.fstep', flow), total = steps.length;
     const top = $('.flow-top', flow), bar = $('.flow-bar i', flow), count = $('.flow-count', flow);
     const next = $('.next', flow), submit = $('.submit', flow), back = $('.flow-back', flow);
     flow.classList.add('on');
@@ -180,7 +180,7 @@
     /* if the final check finds a gap, jump back to that step */
     form.addEventListener('submit', () => {
       const bad = $$('input[required]', form).find(el => !el.value.trim() || !el.checkValidity());
-      if (bad) { show(steps.indexOf(bad.closest('.step')), false); ok(cur); }
+      if (bad) { show(steps.indexOf(bad.closest('.fstep')), false); ok(cur); }
     }, true);
     show(0, false);
   }
