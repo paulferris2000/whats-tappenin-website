@@ -53,3 +53,4 @@ input[type=text],input[type=email],input[type=tel],textarea{background:#F5F5F2;b
 .faq details[open] summary::after{background-color:#F4F072}
 .ftr{background:#0E0E0E}
 @media(max-width:760px){.hero .wrap{justify-items:stretch}.scene{margin-top:12px}}
+.hdr.open .nav .m-cta a{background:#0E0E0E;color:#fff}

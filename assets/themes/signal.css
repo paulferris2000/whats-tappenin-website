@@ -45,3 +45,4 @@ h1,h2,h3{font-weight:750;font-stretch:115%;letter-spacing:-.04em}
 .feats .feat:nth-child(6){grid-column:1/-1}
 .step .art{background:#F4F3EA}
 .reg .socials a{background:#F4F072;color:#111}
+.hdr.open .nav .m-cta a{background:#F4F072;color:#0A0A0A;border-color:#F4F072}

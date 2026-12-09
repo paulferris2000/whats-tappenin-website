@@ -57,3 +57,4 @@ h2{font-size:clamp(32px,4vw,50px)}
 .ftr{background:#070707;border-top:1px solid var(--line)}
 .stickycta{background:#F4F072!important;color:#0A0A0A!important}
 .step .art{background:#E9E6DC}
+.hdr.open .nav .m-cta a{background:#F4F072;color:#0A0A0A;border-color:#F4F072}
