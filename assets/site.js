@@ -221,7 +221,7 @@
 (function(){
   var sc=document.querySelector('.dph-screen');if(!sc)return;
   var fig=sc.closest('.dph'),img=sc.querySelector('img'),set=false;
-  function go(){if(set||!img.complete||!img.naturalHeight)return;set=true;sc.scrollTop=Math.round(img.clientHeight*0.548);var start=sc.scrollTop;sc.addEventListener('scroll',function(){if(Math.abs(sc.scrollTop-start)>20)fig.classList.add('scrolled')},{passive:true})}
+  function go(){if(set||!img.complete||!img.naturalHeight)return;set=true;sc.scrollTop=Math.round(img.clientHeight*0.55);var start=sc.scrollTop;sc.addEventListener('scroll',function(){if(Math.abs(sc.scrollTop-start)>20)fig.classList.add('scrolled')},{passive:true})}
   if(img.complete)go();else img.addEventListener('load',go);
   if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){img.loading='eager';go();if(set)o.disconnect()}}).observe(sc)}
 })();
