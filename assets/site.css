@@ -513,3 +513,26 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:inherit!import
 .mp-screen::before{content:"";position:absolute;left:50%;top:10px;width:92px;height:26px;margin-left:-46px;border-radius:14px;background:#000;z-index:2}
 .mp-brand .mp-hero{padding-top:52px}
 @media(max-width:640px){.mphone{border-radius:40px;padding:9px}.mp-screen{border-radius:32px}.mp-screen::before{width:70px;height:20px;margin-left:-35px;top:8px}.mp-brand .mp-hero{padding-top:40px}}
+/* the cards */
+.cards .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center}
+.cards-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.cardfig{margin:0}
+.cardfig-art{aspect-ratio:868/1375;border-radius:4.5%/2.84%;overflow:hidden;box-shadow:0 2px 4px rgba(0,0,0,.2),0 30px 60px -28px rgba(0,0,0,.55);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.cardfig:nth-child(1) .cardfig-art{transform:rotate(-3deg)}.cardfig:nth-child(2) .cardfig-art{transform:rotate(2deg) translateY(18px)}
+.cardfig:hover .cardfig-art{transform:translateY(-6px) rotate(0)}
+.cardfig-art svg{display:block;width:100%;height:100%}
+.tc-y{--cbg:#F4F072;--cfg:#161412;--csub:#36332A;--cr2:#B5B35A}
+.cardfig figcaption{margin-top:30px;font-size:15px;color:var(--muted);line-height:1.5}
+.cardfig figcaption b{display:block;color:var(--ink);font-size:17px;font-weight:700;margin-bottom:2px}
+.cards-note{grid-column:1/-1;color:var(--muted);font-size:15.5px}
+.cards-note a{color:var(--ink);font-weight:600}
+@media(max-width:1000px){.cards .wrap{grid-template-columns:1fr}}
+@media(max-width:640px){.cards-row{gap:14px}.cardfig figcaption{margin-top:22px;font-size:13.5px}}
+/* who it's for */
+.whos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.who-c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.who-i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--y);color:var(--k);margin-bottom:18px}
+.who-i svg{width:22px;height:22px}
+.who-c h3{font-size:18px;margin-bottom:8px}.who-c p{font-size:15px;color:var(--muted);line-height:1.5}
+@media(max-width:1000px){.whos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.whos{grid-template-columns:1fr;gap:10px;margin-top:26px}.who-c{display:grid;grid-template-columns:44px 1fr;gap:4px 16px;padding:18px}.who-i{grid-row:span 2;margin:0}.who-c h3{margin:0}}

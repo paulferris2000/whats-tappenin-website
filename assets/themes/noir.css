@@ -58,3 +58,11 @@ h2{font-size:clamp(32px,4vw,50px)}
 .stickycta{background:#F4F072!important;color:#0A0A0A!important}
 .step .art{background:#E9E6DC}
 .hdr.open .nav .m-cta a{background:#F4F072;color:#0A0A0A;border-color:#F4F072}
+.cards{background:#0A0A0A;border-top:1px solid var(--line)}
+.cardfig-art{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 80px -30px rgba(0,0,0,.95)}
+.cardfig:nth-child(2) .cardfig-art{box-shadow:0 40px 90px -30px rgba(244,240,114,.25)}
+.cards-note a{color:#F4F072}
+.who{background:#0A0A0A;border-top:1px solid var(--line)}
+.who-c{background:linear-gradient(180deg,#131312,#0E0E0D);border-color:var(--line);border-radius:16px}
+.who-i{background:#191918;color:#F4F072;border:1px solid var(--line)}
+.who-c h3{font-weight:600}
