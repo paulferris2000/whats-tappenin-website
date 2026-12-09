@@ -66,3 +66,4 @@ h2{font-size:clamp(32px,4vw,50px)}
 .who-c{background:linear-gradient(180deg,#131312,#0E0E0D);border-color:var(--line);border-radius:16px}
 .who-i{background:#191918;color:#F4F072;border:1px solid var(--line)}
 .who-c h3{font-weight:600}
+@media(min-width:761px){.hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr)}.hero h1{font-size:clamp(44px,4.6vw,66px)}}
