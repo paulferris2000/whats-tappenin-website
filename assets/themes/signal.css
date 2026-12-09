@@ -1,0 +1,47 @@
+/* Style: Signal – the brand turned up: black and yellow, bento layout, sharp type */
+:root{color-scheme:light;--bg:#FAFAF6;--ink:#111;--muted:#5C5C55;--card:#fff;--soft:#F1F0E8;--line:#E4E3D8;--r:24px}
+h1,h2,h3{font-weight:750;font-stretch:115%;letter-spacing:-.04em}
+.hdr{background:#111;color:#F4F3EA}
+.hdr .wm{content:url(../wordmark-light.png)}.hdr .mk{filter:brightness(0) invert(1)}
+.nav a{color:#D6D5CA}.nav a:hover{background:rgba(255,255,255,.08)}
+.burger span{background:#F4F3EA}
+.hdr.open .nav{background:#111}.hdr.open .nav a{color:#F4F3EA;border-bottom-color:#2a2a27}
+.hdr .btn-dark{background:#F4F072;color:#111;border-color:#F4F072}
+.hdr .signin{color:#F4F3EA;border-color:#3a3a35}.hdr .signin:hover{background:#F4F3EA;color:#111}
+.btn{font-weight:700}
+.btn-dark:hover{transform:none;box-shadow:0 0 0 5px rgba(17,17,17,.12)}
+.hero .wrap{padding-top:clamp(28px,4vw,56px)}
+.hero h1{font-size:clamp(46px,6.4vw,94px);font-weight:800;letter-spacing:-.05em;line-height:.93}
+.scene{background:#111;border-radius:32px;box-shadow:0 40px 80px -40px rgba(40,38,0,.6)}
+.sc-glow{background:radial-gradient(closest-side,rgba(244,240,114,.22),rgba(244,240,114,0))}
+.sc-shadow{background:radial-gradient(closest-side,rgba(0,0,0,.9),rgba(0,0,0,0))}
+.sc-k{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 4cqw 7cqw -2cqw rgba(0,0,0,.9)}
+.sc-stage{transform:scale(.9)}
+.ticker{background:#F4F072;color:#111;border-block:2px solid #111}
+.ticker .item{color:#111}.ticker .item::after{background:#111}
+.eyebrow{display:inline-block;background:#111;color:#F4F072;border-radius:999px;padding:6px 14px;letter-spacing:.1em}
+.pilot .eyebrow{background:#111;color:#F4F072;opacity:1}
+.feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.feat{border:0;background:#F1F0E8;border-radius:22px;padding:22px}
+.feats .feat:first-child{grid-column:1/-1;background:#111;color:#F4F3EA}
+.feats .feat:first-child p{color:#B8B7AC}
+.feats .feat:first-child .fi{background:#F4F072}
+.feats .feat:nth-child(4){background:#F4F072}.feats .feat:nth-child(4) p{color:#3a3a30}.feats .feat:nth-child(4) .fi{background:#111;color:#F4F072}
+.how{background:#111;color:#F4F3EA}
+.how h2{color:#F4F3EA}
+.step{background:#1B1B1A;border-color:#2A2A27}.step p{color:#B8B7AC}.step .art{background:#242422}
+.noapp{background:#F4F072;color:#111}.noapp strong{color:#111}.noapp svg{color:#111}
+.dash-shots img,.wpw{border-radius:16px}
+.pilot{background:#F4F072;color:#111;border-block:2px solid #111}
+.pilot h2{color:#111}.pilot .lede{color:#3a3a30}.pilot .perks li{color:#111}
+.pilot .btn-yellow{background:#111;color:#F4F072;border-color:#111}
+.reg{background:#111;color:#F4F3EA}.reg .lede{color:#B8B7AC}.reg .perks li{color:#E6E5DA}
+.form{border-radius:28px}
+.pick input:checked+span{background:#F4F072;color:#111;border-color:#111}
+.faq summary{font-weight:700}
+.faq details[open] summary::after{background-color:#F4F072}
+.ftr{background:#0A0A0A}
+@media(max-width:640px){.feats .feat:first-child{grid-column:1/-1}}
+.feats .feat:nth-child(6){grid-column:1/-1}
+.step .art{background:#F4F3EA}
+.reg .socials a{background:#F4F072;color:#111}

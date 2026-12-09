@@ -1,0 +1,54 @@
+/* Style: Atelier – boutique-hotel feel: espresso, stone and serif */
+:root{color-scheme:light;--bg:#F3EFE8;--ink:#1C1A17;--muted:#6E685E;--card:#FBF9F5;--soft:#EAE4D9;--line:#DCD4C6;--r:14px;--serif:"Instrument Serif","Iowan Old Style",Georgia,serif}
+body{background:#F3EFE8}
+h1,h2,.q,.done h3{font-family:var(--serif);font-weight:400;font-stretch:normal;letter-spacing:-.01em;line-height:1.02}
+h2{font-size:clamp(40px,5.2vw,68px)}
+.hero h1{font-family:var(--serif);font-weight:400;font-stretch:normal;font-size:clamp(56px,7.2vw,104px);letter-spacing:-.02em;line-height:.95}
+.hero h1 span:last-child{font-style:italic;color:#F4F072}
+.q{font-size:clamp(28px,3vw,36px)}
+.hdr{background:#1C1A17;color:#F3EFE8;border-bottom:1px solid rgba(243,239,232,.1)}
+.hdr .wm{content:url(../wordmark-light.png)}.hdr .mk{filter:brightness(0) invert(1)}
+.nav a{color:#D9D2C5;font-weight:500}.nav a:hover{background:rgba(255,255,255,.06)}
+.burger span{background:#F3EFE8}
+.hdr.open .nav{background:#1C1A17}.hdr.open .nav a{color:#F3EFE8;border-bottom-color:rgba(255,255,255,.1)}
+.btn{font-weight:600;font-stretch:100%;letter-spacing:.01em}
+.hdr .btn-dark,.hero .btn-dark{background:#F4F072;color:#1C1A17;border-color:#F4F072}
+.btn-dark{background:#1C1A17;color:#F3EFE8;border-color:#1C1A17}.btn-dark:hover{transform:none;box-shadow:none}
+.hdr .signin,.hero .btn-ghost{color:#F3EFE8;border:1px solid rgba(243,239,232,.3)}
+.hero .btn-ghost:hover,.hdr .signin:hover{background:#F3EFE8;color:#1C1A17}
+.hero{background:radial-gradient(50% 60% at 78% 50%,rgba(244,240,114,.12),transparent 70%),#1C1A17;color:#F3EFE8}
+.hero .sub,.hero-ticks{color:#C9C1B2}.hero-ticks svg{filter:grayscale(1) brightness(1.8)}
+.slogan{background:transparent!important;border:1px solid rgba(243,239,232,.2);color:#D9D2C5!important;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.sc-glow{background:radial-gradient(closest-side,rgba(244,240,114,.12),rgba(244,240,114,0))}
+.sc-shadow{background:radial-gradient(closest-side,rgba(0,0,0,.7),rgba(0,0,0,0))}
+.sc-k{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 4cqw 7cqw -2cqw rgba(0,0,0,.8)}
+.sc-toast{background:rgba(251,249,245,.94)}
+.ticker{background:#EAE4D9;border-block:0}
+.ticker .item{font-family:var(--serif);font-weight:400;font-stretch:normal;font-style:italic;font-size:23px;color:#1C1A17}
+.ticker .ic{background:#FBF9F5!important}
+.ticker .item::after{content:"·";background:none;width:auto;height:auto;color:#6E685E;margin:0 26px;font-style:normal}
+.eyebrow{color:#6E685E;letter-spacing:.2em;font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.pilot .eyebrow{color:#C9C1B2}
+.feat{background:#FBF9F5;border-color:var(--line);border-radius:14px}
+.feat .fi{background:#F3EFE8;border:1px solid var(--line);border-radius:50%}
+.feat h3{font-family:var(--serif);font-weight:400;font-stretch:normal;font-size:23px;letter-spacing:0}
+.how{background:#EAE4D9}
+.step{background:#FBF9F5;border-color:var(--line);border-radius:14px}
+.step .art{background:#F3EFE8;border-radius:10px}
+.step .k{background:transparent;font-family:var(--serif);font-weight:400;font-size:30px;width:auto;height:auto;color:#6E685E}
+.step h3{font-family:var(--serif);font-weight:400;font-stretch:normal;font-size:30px;letter-spacing:0}
+.noapp{background:#1C1A17;border-radius:14px}
+.dash-shots img,.wpw{border-radius:10px;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(60,40,10,.35)}
+.pilot{background:#1C1A17;border:0}
+.pilot h2{color:#F3EFE8}.pilot .lede{color:#C9C1B2}
+.reg{background:#F3EFE8}.reg .lede{color:#55504A}
+.form{border-radius:16px;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(60,40,10,.35)}
+input[type=text],input[type=email],input[type=tel],textarea{border-radius:10px;background:#FBF9F5;border-color:var(--line)}
+.pick span{border-radius:10px;background:#FBF9F5;border-color:var(--line)}
+.pick input:checked+span{background:#1C1A17;color:#F3EFE8}
+.flow-bar i{background:#1C1A17}
+.faq summary{font-family:var(--serif);font-weight:400;font-size:25px;font-stretch:normal}
+.faq summary::after{background-color:#EAE4D9}
+.ftr{background:#1C1A17}
+.ftr .sl{font-family:var(--serif);font-weight:400;font-style:italic;font-size:28px;font-stretch:normal}
