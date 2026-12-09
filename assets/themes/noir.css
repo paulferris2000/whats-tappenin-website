@@ -75,3 +75,7 @@ a.who-c:hover,.uc-tile:hover,.uc-chip:hover{border-color:rgba(244,240,114,.5)}
 .uc-where,.uc-taps,.uc-why,.uc-more,.uc-hub{background:#0A0A0A;border-top:1px solid var(--line)}
 .uc-why .perks svg{filter:grayscale(1) brightness(1.6)}
 .uc-sw{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.uc-tabs{background:rgba(10,10,10,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.uc-tabs-list a[aria-current=page]{background:#F4F072;color:#0A0A0A}
+.uc-tabs-list a:hover{background:#161615}
+.nav a[aria-current=page]{color:#fff}

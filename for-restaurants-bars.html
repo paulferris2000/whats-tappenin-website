@@ -59,7 +59,7 @@
       <ul class="nav" id="nav">
         <li><a href="./#page">What you get</a></li>
         <li><a href="./#how">How it works</a></li>
-        <li><a href="uses.html">Use cases</a></li>
+        <li><a href="uses.html" aria-current="page">Use cases</a></li>
         <li><a href="./#faq">FAQ</a></li>
         <li class="m-signin" hidden><a data-portal href="#">Customer sign in</a></li>
         <li class="m-cta"><a class="btn btn-dark" href="#register">Get a free pilot</a></li>
@@ -71,6 +71,8 @@
   </div>
 </header>
 
+<nav class="uc-tabs" aria-label="Use cases"><div class="wrap"><a class="uc-tabs-all" href="uses.html#uses"><svg aria-hidden="true"><use href="#arrow"/></svg>All use cases</a><span class="uc-tabs-list"><a href="for-cafes.html">Cafés</a><a href="for-restaurants-bars.html" aria-current="page">Restaurants &amp; bars</a><a href="for-barbers-salons.html">Barbers &amp; salons</a><a href="for-hotels.html">Hotels &amp; B&amp;Bs</a><a href="for-holiday-lets.html">Airbnbs &amp; holiday lets</a><a href="for-campervan-hire.html">Campervan &amp; car hire</a><a href="for-gyms-padel.html">Gyms &amp; padel</a><a href="for-shops.html">Shops &amp; retail</a></span></div></nav>
+<script>(function(){var l=document.querySelector(".uc-tabs-list"),a=l&&l.querySelector("[aria-current]");if(a)l.scrollLeft=a.offsetLeft-l.offsetLeft-24})()</script>
 <main id="main">
 <section class="hero uc-hero" aria-labelledby="h1">
   <div class="wrap">
