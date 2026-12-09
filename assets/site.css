@@ -617,3 +617,12 @@ a:hover .who-more svg{transform:translateX(3px)}
 .dphone.scrolled .dp-hint{opacity:0}
 @media(max-width:860px){.uc-demo .wrap{grid-template-columns:1fr}.dp-screen{height:560px}}
 @media(max-width:400px){.dp-frame{border-radius:46px;padding:10px}.dp-screen{border-radius:37px}}
+/* phones now show real pages from the platform */
+.sp-screen img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:top}
+.sp-screen .sp-status{flex:none}
+.dp-screen{overflow:hidden;display:flex;flex-direction:column}
+.dp-view{position:relative;flex:1;overflow:hidden}
+.dp-view iframe{position:absolute;left:0;top:0;width:375px;height:100%;border:0;transform-origin:0 0;transform:scale(.8427);background:#fff}
+.dphone{margin-inline:auto}
+.sc-note-s{font-size:13.5px;color:var(--muted);text-align:center;margin:18px auto 0;max-width:30em}
+.to-visual{flex-direction:column;align-items:center}.to-visual .dphone{width:min(340px,100%)}

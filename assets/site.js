@@ -196,7 +196,24 @@
   }
 }
 
-/* example phones on use-case pages: hide the "scroll" hint once someone scrolls */
-document.querySelectorAll('.dp-screen').forEach(function (s) {
-  s.addEventListener('scroll', function () { if (s.scrollTop > 20) s.closest('.dphone').classList.add('scrolled'); }, { passive: true });
-});
+/* example phones: real pages shown in an iframe, scaled to a 375px-wide phone screen */
+(function () {
+  var views = document.querySelectorAll('.dp-view');
+  if (!views.length) return;
+  function fit() {
+    views.forEach(function (v) {
+      var f = v.querySelector('iframe'), k = v.clientWidth / 375;
+      f.style.transform = 'scale(' + k + ')';
+      f.style.height = (v.clientHeight / k) + 'px';
+    });
+  }
+  fit(); addEventListener('resize', fit);
+  views.forEach(function (v) {
+    var f = v.querySelector('iframe'), ph = v.closest('.dphone');
+    f.addEventListener('load', function () {
+      fit();
+      try { var d = f.contentDocument.documentElement; if (d.scrollHeight <= f.contentWindow.innerHeight + 20) ph.classList.add('scrolled'); } catch (e) {}
+      try { f.contentWindow.addEventListener('scroll', function () { if (f.contentWindow.scrollY > 20) ph.classList.add('scrolled'); }, { passive: true }); } catch (e) {}
+    });
+  });
+})();
