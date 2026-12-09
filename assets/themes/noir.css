@@ -79,3 +79,5 @@ a.who-c:hover,.uc-tile:hover,.uc-chip:hover{border-color:rgba(244,240,114,.5)}
 .uc-tabs-list a[aria-current=page]{background:#F4F072;color:#0A0A0A}
 .uc-tabs-list a:hover{background:#161615}
 .nav a[aria-current=page]{color:#fff}
+.uc-demo{background:#0A0A0A;border-top:1px solid var(--line)}
+.dp-frame{box-shadow:0 0 0 1.5px #2b2b2b,inset 0 0 0 1.5px rgba(255,255,255,.16),0 60px 100px -40px rgba(0,0,0,.95),0 0 120px -30px rgba(244,240,114,.16)}

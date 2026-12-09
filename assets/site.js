@@ -195,3 +195,8 @@
     addEventListener('scroll', upd, { passive: true }); upd();
   }
 }
+
+/* example phones on use-case pages: hide the "scroll" hint once someone scrolls */
+document.querySelectorAll('.dp-screen').forEach(function (s) {
+  s.addEventListener('scroll', function () { if (s.scrollTop > 20) s.closest('.dphone').classList.add('scrolled'); }, { passive: true });
+});
