@@ -36,7 +36,7 @@ h2{font-size:clamp(34px,4.8vw,60px)}
 .step{background:#fff;border:0;box-shadow:0 1px 2px rgba(0,0,0,.04),0 20px 40px -30px rgba(0,0,0,.25)}
 .step .art{background:#F5F5F2}.step .k{background:#0E0E0E;color:#fff;font-weight:600}
 .noapp{background:#0E0E0E;border-radius:28px}
-.dash-shots img,.wpw{box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(0,0,0,.35)}
+
 .pilot{background:#fff;border:0;padding-block:clamp(24px,4vw,48px)}
 .pilot .wrap{background:#0E0E0E;border-radius:36px;padding:clamp(32px,6vw,80px);max-width:1180px}
 .pilot h2{color:#fff}.pilot .lede{color:#B4B4AE}
@@ -55,3 +55,4 @@ input[type=text],input[type=email],input[type=tel],textarea{background:#F5F5F2;b
 @media(max-width:760px){.hero .wrap{justify-items:stretch}.scene{margin-top:12px}}
 .hdr.open .nav .m-cta a{background:#0E0E0E;color:#fff}
 .hdr .mk{display:none}.hdr .wm{height:38px}
+.dbw{box-shadow:0 0 0 1px var(--line),0 50px 100px -45px rgba(0,0,0,.4)}
