@@ -2,20 +2,25 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<!-- Hidden during the free pilot. To bring it back: remove these 3 lines and restore the Pricing links. -->
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=./#register">
-<script>location.replace("./#register")</script>
 <meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pricing | What's Tappenin'?</title>
-<meta name="description" content="Simple pricing for What's Tappenin'? NFC review tags, Airbnb and hotel smart tags: a one-off setup fee plus a small monthly or yearly subscription.">
+<title>Pricing · What's Tappenin'?</title>
+<meta name="description" content="Simple monthly plans for What's Tappenin'? tap cards: Counter, Venue and Stay. Every page type included, cards set up in person, cancel any time.">
+<meta name="geo.region" content="GB-NIR">
+<meta name="geo.placename" content="Belfast">
 <meta name="theme-color" content="#F7F472">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pricing | What's Tappenin'?">
-<meta property="og:description" content="Smart NFC products for restaurants, hosts, hotels and businesses. Register your interest ahead of launch.">
+<meta property="og:title" content="NFC Tags for Businesses in Northern Ireland | What's Tappenin'?">
+<meta property="og:description" content="One tap opens your business's own page: reviews, socials, Wi-Fi, booking and more. Free pilot for venues across Northern Ireland.">
 <meta property="og:image" content="https://whatstappenin.com/assets/og-image.png">
 <link rel="canonical" href="https://whatstappenin.com/pricing.html">
+<meta property="og:url" content="https://whatstappenin.com/">
+<meta property="og:site_name" content="What's Tappenin'?">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:title" content="NFC Tags for Businesses in Northern Ireland | What's Tappenin'?">
+<meta name="twitter:description" content="One tap opens your business's own page: reviews, socials, Wi-Fi, booking and more. Free pilot for venues across Northern Ireland.">
+<meta name="twitter:image" content="https://whatstappenin.com/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon-32.png" sizes="32x32">
 <link rel="icon" href="assets/icon-192.png" sizes="192x192">
@@ -23,16 +28,74 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Archivo";src:url(assets/fonts/archivo-wdth.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}</style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"What's Tappenin'?","slogan":"One tap. Endless possibilities.","areaServed":"Northern Ireland","description":"NFC products that connect physical things to useful digital experiences."}
-</script>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/themes/noir.css">
+<style>
+.pr-hero{padding-block:clamp(48px,7vw,96px) 8px}
+.pr-hero h1{font-size:clamp(40px,5.4vw,72px);line-height:1;letter-spacing:-.045em;font-weight:600;font-stretch:108%;max-width:20ch}
+.pr-hero .lede{max-width:54ch}
+.pr-bill{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line);margin-top:28px;background:var(--card)}
+.pr-bill button{border:0;background:transparent;color:inherit;font:inherit;font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer}
+.pr-bill button[aria-pressed=true]{background:#F4F072;color:#0A0A0A}
+.pr-bill small{font-weight:500;opacity:.7;margin-left:4px}
+.pr-found{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 24px;align-items:center;margin-top:28px;padding:20px 24px;border-radius:18px;border:1px solid rgba(244,240,114,.35);background:linear-gradient(100deg,rgba(244,240,114,.10),rgba(244,240,114,.02) 60%)}
+.pr-found .badge{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#F4F072;color:#0A0A0A}
+.pr-found .badge svg{width:22px;height:22px}
+.pr-found b{display:block;font-size:17px;font-stretch:106%}
+.pr-found p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px;align-items:stretch}
+.pc{position:relative;display:flex;flex-direction:column;padding:28px 26px 26px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.pc-pop{border-color:rgba(244,240,114,.55);box-shadow:0 0 0 1px rgba(244,240,114,.25),0 40px 80px -40px rgba(244,240,114,.25)}
+.pc-tag{position:absolute;top:-12px;left:26px;margin:0;background:#F4F072;color:#0A0A0A;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px}
+.pc h3{font-size:26px;margin:0;letter-spacing:-.03em}
+.pc-who{margin:6px 0 0;color:var(--muted);font-size:15px;min-height:2.6em}
+.pc-price{display:flex;align-items:baseline;gap:2px;margin:22px 0 0;white-space:nowrap}
+.pc-cur{font-size:26px;font-weight:600}
+.pc-n{font-size:58px;font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.pc-u{font-size:15px;color:var(--muted);margin-left:6px}
+.pc-note{margin:8px 0 0;font-size:14px;color:var(--muted);min-height:1.5em}
+.pc-setup{margin:18px 0 0;padding:12px 0;border-block:1px solid var(--line);font-size:14.5px}
+.pc-pts{list-style:none;margin:16px 0 22px;padding:0;display:grid;gap:10px;font-size:15.5px}
+.pc-pts li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start}
+.pt-ok{width:20px;height:20px;color:#F4F072;margin-top:2px}
+.pc-cta{margin-top:auto;justify-content:center;width:100%}
+.pr-extra{margin-top:16px;color:var(--muted);font-size:14.5px}
+.pr-extra a{color:inherit}
+.pt-wrap{overflow-x:auto;margin-top:28px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.pt{width:100%;border-collapse:collapse;font-size:15px;min-width:620px}
+.pt th,.pt td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.pt th[scope=row]{text-align:left;font-weight:500;color:var(--ink)}
+.pt thead th{position:sticky;top:0;background:var(--card);font-size:16px;font-weight:700;padding-block:18px}
+.pt thead th small{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-top:2px}
+.pt thead th.on{color:#F4F072}
+.pt tr.pt-g th{text-align:left;font-size:13px;font-weight:700;color:var(--muted);padding-top:22px;background:rgba(237,234,224,.02)}
+.pt td .pt-ok{margin:0 auto;display:block}
+.pt-no{color:#55534D;font-size:18px}
+.pt-txt{font-size:14px;font-weight:600;white-space:nowrap}
+.pt tr:last-child>*{border-bottom:0}
+.pr-addons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.pr-addons div{padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.pr-addons b{display:block;font-size:22px;letter-spacing:-.03em}
+.pr-addons span{display:block;margin-top:4px;font-weight:600}
+.pr-addons p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+.pr-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin-top:24px}
+.pr-faq h3{font-size:17px;margin:0;letter-spacing:-.01em}
+.pr-faq p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.pr-end{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding:28px;border-radius:22px;background:#F4F072;color:#0A0A0A;margin-top:8px}
+.pr-end h2{font-size:clamp(26px,3vw,36px);margin:0;color:#0A0A0A}
+.pr-end p{margin:4px 0 0;color:#36332A}
+.pr-end .btn{background:#0A0A0A;color:#F4F072;border-color:#0A0A0A}
+.pr-draft{margin:0 0 6px;font-size:13px;color:var(--muted)}
+@media(max-width:960px){.pcs{grid-template-columns:1fr;max-width:560px}.pc-who{min-height:0}.pr-addons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pr-found{grid-template-columns:auto minmax(0,1fr)}.pr-found .btn{grid-column:1/-1;justify-content:center}.pr-faq{grid-template-columns:1fr}.pr-addons{grid-template-columns:1fr}.pc{padding:24px 20px 20px}.pc-n{font-size:50px}}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#main">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tapcard" viewBox="0 0 868 1375"><rect width="868" height="1375" rx="51" fill="var(--cbg)"/><g font-family="Archivo,sans-serif" text-anchor="middle"><text x="434" y="202" font-size="92" font-weight="800" style="font-stretch:125%" fill="var(--cfg)" textLength="448" lengthAdjust="spacingAndGlyphs">Tap here</text><text x="434" y="272" font-size="35" font-weight="400" fill="var(--csub)" textLength="454" lengthAdjust="spacingAndGlyphs">Hold your phone to this card.</text><text x="434" y="318" font-size="35" font-weight="400" fill="var(--csub)" textLength="252" lengthAdjust="spacingAndGlyphs">No app needed.</text><text x="434" y="1176" font-size="76" font-weight="800" style="font-stretch:125%" fill="var(--cfg)" textLength="280" lengthAdjust="spacingAndGlyphs">What’s</text><text x="434" y="1243" font-size="76" font-weight="800" style="font-stretch:125%" fill="var(--cfg)" textLength="445" lengthAdjust="spacingAndGlyphs">Tappenin’?</text></g><circle cx="434" cy="723" r="305" fill="none" stroke="var(--cr2)" stroke-width="4"/><circle cx="434" cy="723" r="237" fill="none" stroke="var(--cfg)" stroke-width="9"/><g fill="none" stroke="var(--cfg)" stroke-width="20" stroke-linecap="round"><path d="M400 690a48 48 0 0 1 0 66"/><path d="M433 657a95 95 0 0 1 0 132"/><path d="M466 628a138 138 0 0 1 0 190"/></g></symbol>
   <symbol id="waves" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"><path d="M9 14a8 8 0 0 1 0 12"/><path d="M16 9a15 15 0 0 1 0 22"/><path d="M23 4a22 22 0 0 1 0 32"/></g></symbol>
   <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4-4.7-4.4 6.4-.8z"/></symbol>
@@ -41,6 +104,7 @@
   <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7v9h-17z"/><path d="M9.5 20v-5.5h5V20"/></g></symbol>
   <symbol id="i-bed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6M3 15h18v4M11 15v-4.5h7a3 3 0 0 1 3 3V15"/><circle cx="7" cy="11.5" r="2"/></g></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="tick-y" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F7F472"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#141414"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#F7F472" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -54,6 +118,7 @@
       <ul class="nav" id="nav">
         <li><a href="./#page">What you get</a></li>
         <li><a href="./#how">How it works</a></li>
+        <li><a href="uses.html">Use cases</a></li>
         <li><a href="./#faq">FAQ</a></li>
         <li class="m-signin" hidden><a data-portal href="#">Customer sign in</a></li>
         <li class="m-cta"><a class="btn btn-dark" href="./#register">Get a free pilot</a></li>
@@ -66,30 +131,89 @@
 </header>
 
 <main id="main">
-<!-- PRICING -->
-<section class="band pagetop" id="pricing" aria-labelledby="price-h" >
+<section class="band pr-hero" aria-labelledby="pr-h">
   <div class="wrap">
-    <div class="price-head">
-      <div>
-        <h1 id="price-h" class="rv">Simple pricing.</h1>
-        <p class="lede rv">A one-off setup fee covers your products, and a small subscription keeps them live, updatable and measured. Cancel any time.</p>
-      </div>
-      <div class="bill rv" role="group" aria-label="Billing period">
-        <button type="button" aria-pressed="true" data-bill="m">Monthly</button>
-        <button type="button" aria-pressed="false" data-bill="y">Yearly <small>2 months free</small></button>
-      </div>
+    <p class="pr-draft">Draft pricing for review</p>
+    <h1 id="pr-h">One price a month. Every page type included.</h1>
+    <p class="lede">Pick a plan by how many cards you need. We design your page, set up your cards in person and you can change it all from your phone whenever you like.</p>
+    <div class="pr-bill" role="group" aria-label="Billing"><button type="button" data-bill="m" aria-pressed="true">Monthly</button><button type="button" data-bill="y" aria-pressed="false">Yearly<small>2 months free</small></button></div>
+    <div class="pr-found">
+      <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg></span>
+      <div><b>Founding offer for pilot businesses</b><p>Counter for £12 a month, locked in for your first year, and no setup fee. Sign up before your pilot ends.</p></div>
+      <a class="btn btn-dark" href="./#register">Join the pilot</a>
     </div>
-    <div class="plans">
-      <article class="plan rv"><h3>Reviews Starter</h3><p class="for">For cafés, salons and small shops</p><div class="amt"><b data-m="£12" data-y="£120">£12</b><span data-m=" / month" data-y=" / year"> / month</span></div><p class="setup"><b>£59</b> one-off setup, including your NFC products, programming and delivery</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>3 stick-on review tags</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Your own branded Google &amp; Tripadvisor review page</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Tap and review-click stats</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Dashboard access</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Change where tags go any time</span></li></ul><button class="btn btn-ghost" type="button" data-product="Google &amp; Tripadvisor reviews">Get started</button></article>
-      <article class="plan rv hl"><span class="flag">Recommended</span><h3>Reviews Pro</h3><p class="for">For restaurants and busy venues</p><div class="amt"><b data-m="£24" data-y="£240">£24</b><span data-m=" / month" data-y=" / year"> / month</span></div><p class="setup"><b>£99</b> one-off setup, including your NFC products, programming and delivery</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Up to 10 tags and cards</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Stats for every individual tag</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>See which spots get the most review clicks</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Google review count tracking (coming soon)</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Everything in Starter</span></li></ul><button class="btn btn-dark" type="button" data-product="Google &amp; Tripadvisor reviews">Get started</button></article>
-      <article class="plan rv"><h3>Airbnb Smart Tag</h3><p class="for">Per property</p><div class="amt"><b data-m="£9" data-y="£90">£9</b><span data-m=" / month" data-y=" / year"> / month</span></div><p class="setup"><b>£49</b> one-off setup, including your NFC products, programming and delivery</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>NFC welcome plaque</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Digital guest guide</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Wi-Fi, check-in and house rules</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Update information remotely, no reprinting</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>See how often guests use it</span></li></ul><button class="btn btn-ghost" type="button" data-product="Airbnb smart tags">Get started</button></article>
-      <article class="plan rv"><h3>Hotel Smart Tags</h3><p class="for">Priced by number of rooms</p><div class="amt"><b data-m="from £2.50" data-y="from £25">from £2.50</b><span data-m=" per room / month" data-y=" per room / year"> per room / month</span></div><p class="setup">Setup quoted separately, depending on your number of rooms</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>NFC tags for every room</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Guest information and Wi-Fi</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Update every room at once</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>See how often guests use them</span></li></ul><button class="btn btn-ghost" type="button" data-product="Hotel smart tags">Get a quote</button></article>
-      <article class="plan rv"><h3>Something custom?</h3><p class="for">Events, retail, trades or your own idea</p><div class="amt"><b>Let's talk</b><span></span></div><p class="setup">Every custom project gets its own quote</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Tell us what you'd like to tap into</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>We'll suggest the right products</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Clear quote, no obligation</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Built and set up for you</span></li></ul><button class="btn btn-ghost" type="button" data-product="Other">Get in touch</button></article>
+    <div class="pcs"><article class="pc" id="plan-counter">
+      
+      <h3>Counter</h3><p class="pc-who">Cafés, barbers, salons and small shops</p>
+      <p class="pc-price"><span class="pc-cur">£</span><span class="pc-n" data-m="15" data-y="150">15</span><span class="pc-u" data-m="/month" data-y="/year">/month</span></p>
+      <p class="pc-note"><span class="pc-yr" hidden>Two months free, paid yearly. </span>Cancel any time.</p>
+      <p class="pc-setup"><b>£49 setup</b> · 3 cards included</p>
+      <ul class="pc-pts"><li><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 tap cards with sticky backs</span></li><li><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Every page type</span></li><li><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dashboard and monthly report</span></li><li><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Set up in person</span></li></ul>
+      <a class="btn btn-ghost pc-cta" href="./#register">Start with Counter</a>
+    </article><article class="pc pc-pop" id="plan-venue">
+      <p class="pc-tag">Most popular</p>
+      <h3>Venue</h3><p class="pc-who">Restaurants, bars, gyms and busy venues</p>
+      <p class="pc-price"><span class="pc-cur">£</span><span class="pc-n" data-m="25" data-y="250">25</span><span class="pc-u" data-m="/month" data-y="/year">/month</span></p>
+      <p class="pc-note"><span class="pc-yr" hidden>Two months free, paid yearly. </span>Cancel any time.</p>
+      <p class="pc-setup"><b>£79 setup</b> · 10 cards included</p>
+      <ul class="pc-pts"><li><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 tap cards with sticky backs</span></li><li><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Stats for every table, chair or spot</span></li><li><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>We make page changes for you</span></li><li><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Priority same-day replies</span></li></ul>
+      <a class="btn btn-dark pc-cta" href="./#register">Start with Venue</a>
+    </article><article class="pc" id="plan-stay">
+      
+      <h3>Stay</h3><p class="pc-who">Hotels, B&amp;Bs and holiday lets</p>
+      <p class="pc-price"><span class="pc-cur">£</span><span class="pc-n" data-m="2" data-y="20">2</span><span class="pc-u" data-m="/room/month" data-y="/room/year">/room/month</span></p>
+      <p class="pc-note"><span class="pc-yr" hidden>Two months free, paid yearly. </span>Minimum £30 a month</p>
+      <p class="pc-setup"><b>£99 + £5 per room setup</b> · A card for every room</p>
+      <ul class="pc-pts"><li><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A card for every room, plus reception</span></li><li><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guest guide with Wi-Fi and check-out times</span></li><li><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One change updates every room</span></li><li><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>We make page changes for you</span></li></ul>
+      <a class="btn btn-ghost pc-cta" href="./#register">Get a Stay quote</a>
+    </article></div>
+    <p class="pr-extra">All prices in GBP. Running a festival, event or something else? <a href="./#register">Ask us for a custom quote.</a></p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <h2 id="cmp-h">Compare the plans.</h2>
+    <p class="lede">Every plan gets the full product. Bigger plans get more cards and more help from us.</p>
+    <div class="pt-wrap"><table class="pt">
+      <thead><tr><th scope="col" style="text-align:left">What's included</th><th scope="col">Counter<small class="pt-p" data-m="£15/month" data-y="£150/year">£15/month</small></th><th scope="col" class="on">Venue<small class="pt-p" data-m="£25/month" data-y="£250/year">£25/month</small></th><th scope="col">Stay<small class="pt-p" data-m="£2/room/month" data-y="£20/room/year">£2/room/month</small></th></tr></thead>
+      <tbody><tr class="pt-g"><th scope="rowgroup" colspan="4">Cards</th></tr><tr><th scope="row">Tap cards included</th><td><span class="pt-txt">3</span></td><td><span class="pt-txt">10</span></td><td><span class="pt-txt">1 per room + reception</span></td></tr><tr><th scope="row">QR code backup for older phones</th><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr><tr><th scope="row">Extra or replacement cards</th><td><span class="pt-txt">£10 each</span></td><td><span class="pt-txt">£10 each</span></td><td><span class="pt-txt">£10 each</span></td></tr><tr class="pt-g"><th scope="rowgroup" colspan="4">Your page</th></tr><tr><th scope="row">Review, links, guest guide and business card pages</th><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr><tr><th scope="row">Google and Tripadvisor review buttons</th><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr><tr><th scope="row">Menus, bookings, gift cards and any links</th><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr><tr><th scope="row">Wi-Fi with one-tap copy</th><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr><tr><th scope="row">Social links with their logos</th><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr><tr><th scope="row">Your logo, theme and colours</th><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr><tr><th scope="row">Change it any time from your phone</th><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr><tr class="pt-g"><th scope="rowgroup" colspan="4">Numbers</th></tr><tr><th scope="row">Dashboard: taps, review clicks, where people went</th><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr><tr><th scope="row">Stats for each card</th><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr><tr><th scope="row">Monthly report by email</th><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr><tr class="pt-g"><th scope="rowgroup" colspan="4">Help</th></tr><tr><th scope="row">Page designed and cards set up in person</th><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr><tr><th scope="row">Reply from a real person</th><td><span class="pt-txt">Within a day</span></td><td><span class="pt-txt">Same day</span></td><td><span class="pt-txt">Same day</span></td></tr><tr><th scope="row">We make page changes for you</th><td><span class="pt-no" aria-label="Not included">–</span></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="pt-ok" viewBox="0 0 24 24" aria-label="Included"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="add-h">
+  <div class="wrap">
+    <h2 id="add-h">Extras.</h2>
+    <div class="pr-addons">
+      <div><b>£10</b><span>Extra card</span><p>Another spot, or a replacement for a lost card. Sticky back included.</p></div>
+      <div><b>Quote</b><span>Branded cards</span><p>Cards printed with your own logo and colours.</p></div>
+      <div><b>10% off</b><span>Second location</span><p>Each location has its own plan, with 10% off every one after the first.</p></div>
+      <div><b>Free</b><span>Moving cards</span><p>Point a card at a different page any time. It never needs reprinting.</p></div>
     </div>
-    <p class="price-note rv">All prices in GBP. Need several products or locations? <a href="./#register">Ask us for a bundle price</a>.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="pq-h">
+  <div class="wrap">
+    <h2 id="pq-h">Pricing questions.</h2>
+    <div class="pr-faq">
+      <div><h3>What does the setup fee cover?</h3><p>Your cards, designing your page with your logo and links, and a visit to set up and test everything on the day.</p></div>
+      <div><h3>Can I change plan later?</h3><p>Yes. Move up when you need more cards, or down if you need fewer, from the next month.</p></div>
+      <div><h3>Is there a contract?</h3><p>No. Monthly plans can be cancelled any time. Yearly plans run for the year you've paid for.</p></div>
+      <div><h3>What happens after the free pilot?</h3><p>Take the founding offer, pick any plan, or hand the cards back. No hard feelings.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="Get started">
+  <div class="wrap">
+    <div class="pr-end"><div><h2>Try it free for two months first.</h2><p>No payment details and no commitment.</p></div><a class="btn" href="./#register">Get a free pilot</a></div>
   </div>
 </section>
 </main>
+
+<a class="stickycta" href="./#register" hidden>Get a free pilot <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 
 <footer class="ftr">
   <div class="wrap">
@@ -98,7 +222,7 @@
         <img class="wm" src="assets/wordmark-light.png" alt="What's Tappenin'?" width="170" height="62">
         <p class="sl">One tap. Endless possibilities.</p>
       </div>
-      <div><h4>Explore</h4><ul><li><a href="./#page">What you get</a></li><li><a href="./#how">How it works</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="./#page">What you get</a></li><li><a href="./#how">How it works</a></li><li><a href="uses.html">Use cases</a></li></ul></div>
       <div><h4>Get in touch</h4><ul><li><a href="./#register">Get a free pilot</a></li><li data-portal-li hidden><a data-portal href="#">Customer sign in</a></li><li><a href="./#faq">FAQ</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="privacy.html#cookies">Cookies</a></li><li><a href="terms.html">Website terms</a></li></ul></div>
     </div>
     <p class="legal" data-legal="identity"></p>
@@ -109,5 +233,6 @@
 <script src="config.js"></script>
 <script src="legal.js"></script>
 <script src="assets/site.js"></script>
+<script>(function(){var bs=document.querySelectorAll('[data-bill]');function set(k){bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.bill===k))});document.querySelectorAll('.pc-n,.pc-u,.pt-p').forEach(function(e){e.textContent=e.dataset[k]});document.querySelectorAll('.pc-yr').forEach(function(e){e.hidden=k!=='y'})}bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.bill)})})})();</script>
 </body>
 </html>
