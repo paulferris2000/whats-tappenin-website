@@ -248,11 +248,13 @@
 
     <div class="form rv" id="reg-box">
       <div class="status" role="alert" data-status></div>
+      <p class="refnote" id="refnote" hidden></p>
       <form id="reg-form" name="register-interest" method="POST" data-netlify="true" netlify-honeypot="company_website" novalidate>
         <input type="hidden" name="form-name" value="register-interest">
         <input type="hidden" name="_subject" value="New interest registration – What's Tappenin'?">
         <input type="hidden" name="consent_wording" value="reg-v2: enquiry reply (legitimate interests, privacy notice linked) + optional email marketing (consent)">
         <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" name="ref" id="r-ref">
         <div class="flow" id="flow">
           <div class="flow-top" hidden><button type="button" class="flow-back" aria-label="Back">&larr; Back</button><span class="flow-count" aria-live="polite"></span></div>
           <div class="flow-bar" hidden><i></i></div>

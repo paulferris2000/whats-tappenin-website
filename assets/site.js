@@ -106,6 +106,21 @@
     'contact-form': ['Thanks for your message!', 'We\'ll get back to you as soon as we can.']
   };
 
+  /* sales referrals: ?ref=jamie credits the sign-up to whoever shared the link (kept for 30 days) */
+  (() => {
+    const clean = v => String(v || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30);
+    let ref = clean(new URLSearchParams(location.search).get('ref'));
+    try {
+      if (ref) localStorage.setItem('wt_ref', JSON.stringify({ ref, at: Date.now() }));
+      else { const s = JSON.parse(localStorage.getItem('wt_ref') || 'null'); if (s && Date.now() - s.at < 30 * 864e5) ref = clean(s.ref); }
+    } catch (e) {}
+    const input = $('#r-ref'), note = $('#refnote');
+    if (!ref || !input) return;
+    input.value = ref;
+    const name = ref.split('-').filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+    if (note) { note.textContent = `Signing up with ${name}`; note.hidden = false; }
+  })();
+
   $$('#reg-form, #contact-form').forEach(form => form.addEventListener('submit', async e => {
     e.preventDefault();
     const box = form.closest('.form');
@@ -117,8 +132,6 @@
     const data = new FormData(form);
     if (form.id === 'reg-form') data.set('products', data.getAll('products').join(', '));
     data.set('marketing_consent', data.get('marketing_consent') ? 'yes' : 'no');
-    const ph = String(data.get('phone') || '').trim();
-    if (ph) data.set('message', `Phone: ${ph}\n${data.get('message') || ''}`.trim());
     data.set('submitted_at', new Date().toISOString());
     try {
       const isNetlify = endpoint === '/';
@@ -153,9 +166,10 @@
       back.style.visibility = cur ? 'visible' : 'hidden';
       count.textContent = `Step ${cur + 1} of ${total}`;
       bar.style.width = `${(cur + 1) / total * 100}%`;
-      const biz = $('#r-biz').value.trim(), nm = $('#r-name').value.trim();
-      $('[data-hi]', flow).textContent = biz ? `${biz}, love it.` : 'Lovely.';
-      $('[data-name]', flow).textContent = nm ? `Nice to meet you, ${first(nm)}.` : 'Nice to meet you.';
+      const val = q => (($(q) || {}).value || '').trim(), biz = val('#r-biz'), nm = val('#r-name');
+      const hi = $('[data-hi]', flow), nmEl = $('[data-name]', flow);
+      if (hi) hi.textContent = biz ? `${biz}, love it.` : 'Lovely.';
+      if (nmEl) nmEl.textContent = nm ? `Nice to meet you, ${first(nm)}.` : 'Nice to meet you.';
       if (focus) {
         const f = $('input:not([type=radio]):not([type=checkbox]),textarea', steps[cur]) || $('input', steps[cur]);
         if (f) f.focus({preventScroll: true});
