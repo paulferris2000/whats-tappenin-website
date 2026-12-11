@@ -203,8 +203,10 @@ p{margin:0}
 .plan .btn.btn-ghost{color:var(--ink);border-color:var(--ink)}
 .plan .btn.btn-ghost:hover{background:var(--k);color:var(--y);border-color:var(--k)}
 .price-note{color:var(--muted);font-size:14px;margin-top:22px}
-@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan,.plan:nth-child(n+4){grid-column:auto}.plan:last-child{grid-column:1/-1}}
-@media(max-width:640px){.plans{grid-template-columns:1fr}.plan:last-child{grid-column:auto}.plan .amt b{font-size:38px}}
+.plans.four{grid-template-columns:repeat(4,minmax(0,1fr))}.plans.four .plan,.plans.four .plan:nth-child(n+4){grid-column:auto}
+.plans.four .plan .amt b{font-size:40px}.plans.four .plan ul{align-content:start}
+@media(max-width:1000px){.plans,.plans.four{grid-template-columns:repeat(2,minmax(0,1fr))}.plan,.plan:nth-child(n+4){grid-column:auto}.plan:last-child{grid-column:1/-1}.plans.four .plan:last-child{grid-column:auto}}
+@media(max-width:640px){.plans,.plans.four{grid-template-columns:1fr}.plan:last-child{grid-column:auto}.plan .amt b{font-size:38px}}
 
 /* about */
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:start}
