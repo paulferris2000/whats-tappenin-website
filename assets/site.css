@@ -669,3 +669,12 @@ a:hover .who-more svg{transform:translateX(3px)}
   .band{padding:44px 0}
   .faq details summary{padding-top:14px;padding-bottom:14px}
 }
+/* phones: skip "Tap. Open. Done." and show just the dashboard graph */
+.dash-graph{display:none}
+@media(max-width:640px){
+  .how,.nav-how{display:none}
+  .dash-shots .dbw,.dash-shots .dph{display:none}
+  .dash-graph{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:22px}
+  .dash .wrap{gap:0}
+  .dash-note{text-align:left}
+}
