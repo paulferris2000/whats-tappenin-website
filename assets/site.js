@@ -239,3 +239,34 @@
   if(img.complete)go();else img.addEventListener('load',go);
   if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){img.loading='eager';go();if(set)o.disconnect()}}).observe(sc)}
 })();
+
+/* pricing: pick cards and send the order to the pilot form */
+(function () {
+  var box = document.querySelector('[data-buy]');
+  if (!box) return;
+  var items = [].slice.call(box.querySelectorAll('[data-buy-item]'));
+  var total = box.querySelector('[data-buy-total]'), text = box.querySelector('[data-buy-text]'), go = box.querySelector('[data-buy-go]');
+  function qty(it) { return +it.querySelector('[data-qty]').value || 0; }
+  function set(it, n) {
+    var min = +it.dataset.min || 1;
+    if (n > 0 && n < min) n = n > qty(it) ? min : 0; // own branding: 0 or at least the minimum
+    n = Math.max(0, Math.min(500, n));
+    it.querySelector('[data-qty]').value = n;
+    it.querySelector('[data-step="-1"]').disabled = !n;
+    it.classList.toggle('on', n > 0);
+  }
+  function sum() {
+    var cards = 0, cost = 0, parts = [];
+    items.forEach(function (it) { var n = qty(it); if (n) { cards += n; cost += n * +it.dataset.price; parts.push(n + ' x ' + it.dataset.name); } });
+    total.textContent = '£' + cost;
+    text.textContent = cards ? cards + (cards === 1 ? ' card: ' : ' cards: ') + parts.join(', ') : 'Pick your cards above';
+    go.disabled = !cards;
+    go.dataset.order = cards ? 'Cards: ' + parts.join(', ') + ' (£' + cost + ')' : '';
+  }
+  items.forEach(function (it) {
+    set(it, 0);
+    it.addEventListener('click', function (e) { var b = e.target.closest('[data-step]'); if (!b) return; set(it, qty(it) + +b.dataset.step); sum(); });
+  });
+  go.addEventListener('click', function () { if (go.dataset.order) location.href = './?product=' + encodeURIComponent(go.dataset.order) + '#register'; });
+  sum();
+})();
