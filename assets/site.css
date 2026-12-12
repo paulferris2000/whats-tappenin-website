@@ -28,7 +28,7 @@ h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.05;letter-spacing:-.02e
 h2{font-size:clamp(32px,4.4vw,52px)}
 h3{font-size:21px;line-height:1.2;font-stretch:110%}
 p{margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
 .band{padding:clamp(64px,9vw,120px) 0}
 .lede{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:60ch;margin-top:18px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--k);color:#fff;padding:10px 16px;border-radius:10px;z-index:99}
