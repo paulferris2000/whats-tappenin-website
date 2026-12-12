@@ -270,3 +270,10 @@
   go.addEventListener('click', function () { if (go.dataset.order) location.href = './?product=' + encodeURIComponent(go.dataset.order) + '#register'; });
   sum();
 })();
+/* pricing: turn the double-sided card over */
+(function () {
+  var f = document.querySelector('[data-flip]'), b = document.querySelector('[data-flip-btn]');
+  if (!f || !b) return;
+  function flip() { var on = !f.classList.contains('on'); f.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
+  f.addEventListener('click', flip); b.addEventListener('click', flip);
+})();
