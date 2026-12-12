@@ -737,3 +737,25 @@ a.who-c:hover .who-shot img{transform:translateX(-50%) translateY(-6px)}
 .sw2{width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1px rgba(237,234,224,.4)}.sw2-k{background:#1A1715}.sw2-y{background:#F4F072;margin-left:-13px}
 @media(max-width:640px){.cflip{width:min(200px,56%)}.cflip-wrap{gap:16px;margin-top:6px}}
 @media(prefers-reduced-motion:reduce){.cflip-in{transition:none}}
+/* "Try it on your phone" QR (desktop only) */
+.qr-try{display:none}
+@media(min-width:1001px)and (hover:hover){
+  .qr-try{display:flex;align-items:center;gap:16px;margin:18px auto 0;max-width:340px;padding:12px 16px 12px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;text-align:left}
+  .qr-try img{width:88px;height:88px;border-radius:8px;background:#fff;flex:none}
+  .qr-try span{display:flex;flex-direction:column;gap:3px;font-size:13.5px;color:var(--muted);line-height:1.4}
+  .qr-try b{font-size:15px;color:var(--ink)}
+  .qr-try:hover{border-color:var(--ink)}
+}
+/* who we are */
+.about-us{padding-bottom:0}
+.au-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;max-width:980px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px)}
+.au-photo{width:clamp(96px,11vw,140px);aspect-ratio:1;border-radius:50%;background:#F4F072;color:#0A0A0A;display:grid;place-items:center;overflow:hidden}
+.au-photo span{font-size:clamp(42px,5vw,60px);font-weight:700}
+.au-photo img{width:100%;height:100%;object-fit:cover}
+.au-card h2{font-size:clamp(24px,2.8vw,34px);margin:6px 0 10px}
+.au-card .lede{margin:0}
+@media(max-width:640px){.au-card{grid-template-columns:1fr;gap:14px}.au-photo{width:76px}.au-photo span{font-size:34px}.about-us{padding-top:40px}}
+/* FAQ page */
+.faq-page{padding-top:clamp(48px,7vw,96px)}
+.faq-page h1{font-size:clamp(36px,5vw,60px);margin:6px 0 14px}
+.faq-cta{margin-top:24px}
