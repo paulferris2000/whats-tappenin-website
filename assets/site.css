@@ -635,3 +635,59 @@ a:hover .who-more svg{transform:translateX(3px)}
 .dphone{margin-inline:auto}
 .sc-note-s{font-size:13.5px;color:var(--muted);text-align:center;margin:18px auto 0;max-width:30em}
 .to-visual{flex-direction:column;align-items:center}.to-visual .dphone{width:min(340px,100%)}
+/* quick sign-up under the hero */
+.quick{padding:28px 0}
+.quick-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:8px 32px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 28px}
+.quick-t h2{font-size:clamp(22px,2.2vw,28px);margin:0 0 6px}
+.quick-t p{color:var(--muted);font-size:15px;margin:0}
+.quick-t a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+#quick-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.qf label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.qf input{width:100%}
+#quick-form .submit{white-space:nowrap;min-height:50px}
+.quick-in .status,.quick-in .fine{grid-column:2}
+.quick-in .fine{text-align:left;margin:0}
+.quick-in .done{grid-column:1/-1;padding:10px}
+@media(max-width:1100px){.quick-in{grid-template-columns:1fr}.quick-in .status,.quick-in .fine{grid-column:auto}}
+@media(max-width:640px){
+  .quick{padding:18px 0}.quick-in{padding:20px 18px;border-radius:18px}
+  #quick-form{grid-template-columns:1fr}.qf label{position:absolute;left:-5000px}
+  #quick-form .submit{width:100%}
+}
+.hero .acts .bi{width:19px;height:19px}
+.reg-call{margin:22px 0 0}
+/* book a call pop-up */
+html.modal-open{overflow:hidden}
+.book{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);overflow:auto}
+.book::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.book-in{position:relative;padding:28px}
+.book h2{font-size:clamp(24px,3vw,30px);margin:4px 0 8px;padding-right:30px}
+.book-sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+.book-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.book-days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.book-days button,.book-grid button{flex:none;border:1px solid rgba(237,234,224,.2);background:transparent;color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.book-days button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.book-dl{font-size:14px;color:var(--muted);margin:14px 0 10px}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.book-grid button:hover,.book-days button:hover{border-color:#F4F072}
+.book-load{color:var(--muted);margin:16px 0}.book-load a{color:inherit}
+.book-picked{margin:0 0 16px;font-size:16px}
+.linkbtn{background:none;border:0;color:#F4F072;text-decoration:underline;font:inherit;cursor:pointer;padding:0 4px}
+#book-form .submit{width:100%;margin-top:18px}
+.book .done{padding:20px 0 6px}
+@media(max-width:560px){.book-in{padding:22px 18px}.book .fgrid{grid-template-columns:1fr;gap:12px}}
+/* phones: a shorter page */
+@media(max-width:640px){
+  .feat p{display:none}
+  .feat{padding:12px;gap:8px}
+  .who-c p{display:none}
+  .whos{grid-template-columns:1fr 1fr;gap:10px}
+  .who-c{display:block;padding:14px}.who-i{width:36px;height:36px;margin:0 0 10px}.who-c h3{font-size:15px}
+  .dbw{display:none}
+  .dash-shots .dph{margin:6px auto 0;width:min(220px,62%)}
+  .cards-row{grid-template-columns:1fr 1fr!important;gap:12px!important}
+  .cardfig figcaption{font-size:13px}
+  .how .step p{font-size:14px}
+  .band{padding:44px 0}
+  .faq details summary{padding-top:14px;padding-bottom:14px}
+}

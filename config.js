@@ -10,6 +10,9 @@ window.WT_CONFIG = {
   // Netlify Forms:       "/"   (only when the site is hosted on Netlify)
   formEndpoint: "https://app.whatstappenin.com/api/enquiry",
 
+  // Where "Book a call" gets free times and books them. Leave empty to hide the call booking.
+  bookingEndpoint: "https://app.whatstappenin.com/api/booking",
+
   // Where the "Sign in" button goes: your customer portal's sign-in page,
   // e.g. "https://app.yourdomain.co.uk/login". Leave empty to hide the button.
   portalUrl: "https://app.whatstappenin.com/login",

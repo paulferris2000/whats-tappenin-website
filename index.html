@@ -66,11 +66,12 @@
         <li><a href="uses.html">Use cases</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li class="m-signin" hidden><a data-portal href="#">Customer sign in</a></li>
-        <li class="m-cta"><a class="btn btn-dark" href="#register">Get a free pilot</a></li>
+        <li class="m-cta"><a class="btn btn-dark" href="#register">Try it free for 2 months</a></li>
+        <li><a href="#book" data-book>Book a call</a></li>
       </ul>
     </nav>
     <a class="btn signin" data-portal href="#" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Sign in</a>
-    <a class="btn btn-dark cta-top" href="#register">Get a free pilot</a>
+    <a class="btn btn-dark cta-top" href="#register">Try it free</a>
     <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -83,10 +84,10 @@
       <h1 id="h1"><span>Everything your customers need.</span><span>One tap away.</span></h1>
       <p class="sub">Your own branded page for reviews, socials, menus, bookings, Wi-Fi and more. Customers tap the card on your counter and it opens straight away, no app needed. And with your review button one tap away, you'll get more reviews too.</p>
       <div class="acts">
-        <a class="btn btn-dark" href="#register">Get a free pilot <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a class="btn btn-ghost" href="#page">See what a tap opens</a>
+        <a class="btn btn-dark" href="#quick">Try it free for 2 months <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#book" data-book><svg class="bi" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book a 20-min call</a>
       </div>
-      <ul class="hero-ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg>No app needed</li><li><svg aria-hidden="true"><use href="#tick"/></svg>iPhone &amp; Android</li><li><svg aria-hidden="true"><use href="#tick"/></svg>Change it any time</li></ul>
+      <ul class="hero-ticks"><li><svg aria-hidden="true"><use href="#tick"/></svg>We set it up for you</li><li><svg aria-hidden="true"><use href="#tick"/></svg>No payment details</li><li><svg aria-hidden="true"><use href="#tick"/></svg>No commitment</li></ul>
     </div>
 
     <div class="scene" role="img" aria-label="Two What's Tappenin'? tap cards, one black and one yellow, on a counter. A phone held to the black card has opened a café's own page with a Google review button, Wi-Fi, booking link and socials.">
@@ -98,6 +99,30 @@
         <div class="sc-phone"><div class="sp-frame"><div class="sp-screen"><div class="sp-status" style="background:#2E4A3F;color:#ffffff"><span>9:41</span><span class="sp-ic" style="--pt:#ffffff"><i></i><i></i><i></i></span></div><img src="assets/examples/for-cafes.jpg" alt="" width="375" height="812"></div></div></div>
         <div class="sc-toast"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#F7F472"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Your page opened</b><small>Reviews, socials &amp; more</small></span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK SIGN-UP -->
+<section class="quick" id="quick" aria-labelledby="quick-h">
+  <div class="wrap">
+    <div class="quick-in form">
+      <div class="quick-t">
+        <h2 id="quick-h">Start your free 2-month pilot</h2>
+        <p>Leave your details and we'll be in touch within a day. Prefer to talk first? <a href="#book" data-book>Book a 20-minute call</a>.</p>
+      </div>
+      <div class="status" role="alert" data-status></div>
+      <form id="quick-form" name="quick-signup" method="POST" novalidate>
+        <input type="hidden" name="consent_wording" value="quick-v1: enquiry reply (legitimate interests, privacy notice linked)">
+        <input type="hidden" name="business_type" value="">
+        <input type="hidden" name="products" value="Free pilot (quick sign-up)">
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></p>
+        <div class="qf"><label for="q-name">Your name</label><input id="q-name" name="full_name" type="text" autocomplete="name" required maxlength="120" placeholder="Your name"></div>
+        <div class="qf"><label for="q-biz">Business</label><input id="q-biz" name="business_name" type="text" autocomplete="organization" required maxlength="160" placeholder="Business name"></div>
+        <div class="qf"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@business.com"></div>
+        <button class="btn btn-yellow submit" type="submit">Start my free pilot</button>
+      </form>
+      <p class="fine">No payment details. We'll only use your details to reply, as in our <a href="privacy.html">privacy policy</a>.</p>
     </div>
   </div>
 </section>
@@ -243,6 +268,7 @@
         <li><svg aria-hidden="true"><use href="#tick"/></svg>No payment details and no commitment</li>
         <li><svg aria-hidden="true"><use href="#tick"/></svg>A friendly reply from a real person, usually the same day</li>
       </ul>
+      <p class="reg-call rv"><a class="btn btn-ghost" href="#book" data-book>Rather talk first? Book a 20-minute call</a></p>
       <div class="cinfo rv" id="cinfo"></div>
     </div>
 
@@ -312,7 +338,7 @@
   <div class="wrap">
     <div>
       <h2 id="faq-h" class="rv">Questions, tapped.</h2>
-      <p class="lede rv">The quick answers. Anything else? <a href="#register">Just ask</a>.</p>
+      <p class="lede rv">The quick answers. Anything else? <a href="#register">Just ask</a> or <a href="#book" data-book>book a quick call</a>.</p>
     </div>
     <div class="rv">
       <details><summary>Do customers need an app?</summary><div class="ans"><p>No. NFC is the same technology as contactless payments. Customers just hold their phone to the card and your page opens in their browser, like clicking a link.</p></div></details>
@@ -327,9 +353,37 @@
   </div>
 </section>
 
+
+<!-- BOOK A CALL -->
+<dialog class="book" id="book" aria-labelledby="book-h">
+  <div class="book-in">
+    <button class="book-x" type="button" data-book-close aria-label="Close">&times;</button>
+    <p class="eyebrow">Book a call</p>
+    <h2 id="book-h">Pick a time for a 20-minute call</h2>
+    <p class="book-sub">We'll ring you, show you how it works and answer your questions. No hard sell. Times are UK time.</p>
+    <div class="status" role="alert" data-status></div>
+    <div class="book-step" data-bstep="1">
+      <div class="book-days" role="tablist" aria-label="Day" data-days></div>
+      <div class="book-times" data-times aria-live="polite"><p class="book-load">Loading free times…</p></div>
+    </div>
+    <form class="book-step" data-bstep="2" id="book-form" novalidate hidden>
+      <p class="book-picked"><b data-picked></b> <button type="button" class="linkbtn" data-book-back>Change</button></p>
+      <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></p>
+      <div class="fgrid">
+        <div><label for="b-name">Your name</label><input id="b-name" name="full_name" type="text" autocomplete="name" required maxlength="120"></div>
+        <div><label for="b-biz">Business <span class="opt">(optional)</span></label><input id="b-biz" name="business_name" type="text" autocomplete="organization" maxlength="160"></div>
+        <div><label for="b-phone">Phone number</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" required maxlength="40"></div>
+        <div><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+        <div class="full"><label for="b-msg">Anything we should know? <span class="opt">(optional)</span></label><textarea id="b-msg" name="message" rows="2" maxlength="2000"></textarea></div>
+      </div>
+      <button class="btn btn-dark submit" type="submit">Book my call</button>
+      <p class="fine">We'll email you a confirmation and a calendar invite, and only use your details for this call, as in our <a href="privacy.html">privacy policy</a>.</p>
+    </form>
+  </div>
+</dialog>
 </main>
 
-<a class="stickycta" href="#register" hidden>Get a free pilot <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="stickycta" href="#quick" hidden>Try it free for 2 months <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 
 <footer class="ftr">
   <div class="wrap">
@@ -339,7 +393,7 @@
         <p class="sl">One tap. Endless possibilities.</p>
       </div>
       <div><h4>Explore</h4><ul><li><a href="#page">What you get</a></li><li><a href="#how">How it works</a></li><li><a href="uses.html">Use cases</a></li></ul></div>
-      <div><h4>Get in touch</h4><ul><li><a href="#register">Get a free pilot</a></li><li data-portal-li hidden><a data-portal href="#">Customer sign in</a></li><li><a href="#faq">FAQ</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="privacy.html#cookies">Cookies</a></li><li><a href="terms.html">Website terms</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="#register">Try it free for 2 months</a></li><li><a href="#book" data-book>Book a call</a></li><li data-portal-li hidden><a data-portal href="#">Customer sign in</a></li><li><a href="#faq">FAQ</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="privacy.html#cookies">Cookies</a></li><li><a href="terms.html">Website terms</a></li></ul></div>
     </div>
     <p class="legal" data-legal="identity"></p>
     <div class="bot"><span>© <span id="yr">2026</span> What's Tappenin'?. All rights reserved.</span><span>Google and Tripadvisor are trademarks of their respective owners. What's Tappenin'? is not affiliated with or endorsed by them.</span></div>

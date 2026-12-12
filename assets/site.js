@@ -103,6 +103,7 @@
 
   const success = {
     'reg-form': ['Thanks! We\'ll be in touch soon to arrange your free pilot.', 'Usually within a day. Keep an eye on your inbox.'],
+    'quick-form': ['Thanks! You\'re on the list.', 'We\'ll be in touch within a day to arrange your free pilot.'],
     'contact-form': ['Thanks for your message!', 'We\'ll get back to you as soon as we can.']
   };
 
@@ -121,7 +122,7 @@
     if (note) { note.textContent = `Signing up with ${name}`; note.hidden = false; }
   })();
 
-  $$('#reg-form, #contact-form').forEach(form => form.addEventListener('submit', async e => {
+  $$('#reg-form, #contact-form, #quick-form').forEach(form => form.addEventListener('submit', async e => {
     e.preventDefault();
     const box = form.closest('.form');
     if (!validate(form)) return;
@@ -205,7 +206,11 @@
     sticky.removeAttribute('hidden');
     let formSeen = false;
     const upd = () => sticky.classList.toggle('away', scrollY < 520 || formSeen);
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => { formSeen = es[0].isIntersecting; upd(); }, { rootMargin: '0px 0px -10% 0px' }).observe(reg);
+    if ('IntersectionObserver' in window) {
+      const seen = new Set();
+      const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); formSeen = seen.size > 0; upd(); }, { rootMargin: '0px 0px -10% 0px' });
+      [reg, $('#quick')].forEach(el => el && io.observe(el));
+    }
     addEventListener('scroll', upd, { passive: true }); upd();
   }
 }
@@ -238,4 +243,70 @@
   function go(){if(set||!img.complete||!img.naturalHeight)return;set=true;sc.scrollTop=Math.round(img.clientHeight*0.55);var start=sc.scrollTop;sc.addEventListener('scroll',function(){if(Math.abs(sc.scrollTop-start)>20)fig.classList.add('scrolled')},{passive:true})}
   if(img.complete)go();else img.addEventListener('load',go);
   if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){img.loading='eager';go();if(set)o.disconnect()}}).observe(sc)}
+})();
+
+/* book a 20-minute call: a pop-up that lists free times from the portal and books one */
+(() => {
+  const dlg = document.getElementById('book'), CFG = window.WT_CONFIG || {};
+  const api = (CFG.bookingEndpoint || '').trim();
+  const links = [...document.querySelectorAll('[data-book]')];
+  if (!dlg || !api || typeof dlg.showModal !== 'function') { links.forEach(a => { const li = a.closest('li'); (li && li.children.length === 1 ? li : a).hidden = true; }); return; }
+  const $ = (s, el = dlg) => el.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const st = $('[data-status]'), daysEl = $('[data-days]'), timesEl = $('[data-times]'), form = $('#book-form'), step1 = $('[data-bstep="1"]');
+  let days = [], picked = null, loaded = 0;
+  const status = (cls, msg) => { st.className = 'status' + (msg ? ' show ' + cls : ''); st.innerHTML = msg || ''; };
+  const short = l => l.replace(/^(\w{3})\w*,? /, '$1 ').replace(/ (\w{3})\w*$/, ' $1');
+  function showDay(i) {
+    [...daysEl.children].forEach((b, n) => { b.classList.toggle('on', n === i); b.setAttribute('aria-selected', n === i); });
+    const d = days[i];
+    timesEl.innerHTML = `<p class="book-dl">${esc(d.label)}</p><div class="book-grid">${d.slots.map(s => `<button type="button" data-ts="${s.ts}">${esc(s.time)}</button>`).join('')}</div>`;
+  }
+  async function load() {
+    status(); timesEl.innerHTML = '<p class="book-load">Loading free times…</p>'; daysEl.innerHTML = '';
+    try {
+      const r = await fetch(api, { headers: { Accept: 'application/json' } }); const j = await r.json();
+      days = j.days || []; loaded = Date.now();
+      if (!days.length) { timesEl.innerHTML = '<p class="book-load">No free times right now. <a href="#register" data-book-close>Leave your details</a> and we\'ll call you.</p>'; return; }
+      daysEl.innerHTML = days.map((d, i) => `<button type="button" role="tab" data-day="${i}">${esc(short(d.label))}</button>`).join('');
+      showDay(0);
+    } catch { timesEl.innerHTML = '<p class="book-load">Sorry, we couldn\'t load the times. Please try again, or <a href="#register" data-book-close>leave your details</a>.</p>'; }
+  }
+  const toStep = n => { step1.hidden = n !== 1; form.hidden = n !== 2; if (n === 2) $('#b-name').focus(); };
+  function open(e) {
+    if (e) e.preventDefault();
+    toStep(1); if (!loaded || Date.now() - loaded > 60e3) load();
+    dlg.showModal(); document.documentElement.classList.add('modal-open');
+  }
+  const close = () => dlg.close();
+  dlg.addEventListener('close', () => document.documentElement.classList.remove('modal-open'));
+  links.forEach(a => a.addEventListener('click', e => { const nav = document.getElementById('nav'); if (nav && nav.classList.contains('open')) document.querySelector('.burger')?.click(); open(e); }));
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg) return close();
+    const t = e.target.closest('button,a'); if (!t) return;
+    if (t.matches('[data-book-close]')) { close(); return; }
+    if (t.dataset.day) return showDay(+t.dataset.day);
+    if (t.dataset.ts) { picked = +t.dataset.ts; const d = days.find(d => d.slots.some(s => s.ts === picked)); const s = d.slots.find(s => s.ts === picked); $('[data-picked]').textContent = `${d.label} at ${s.time}`; status(); toStep(2); }
+    if (t.matches('[data-book-back]')) toStep(1);
+  });
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); status();
+    const bad = [...form.querySelectorAll('[required]')].find(el => !el.value.trim() || (el.type === 'email' && !el.checkValidity()) || (el.type === 'tel' && el.value.replace(/\D/g, '').length < 7));
+    if (bad) { status('bad', bad.type === 'tel' ? 'Please add a phone number so we can call you.' : bad.type === 'email' ? 'Please enter a valid email address.' : 'Please fill in your name.'); bad.focus(); return; }
+    if (form.company_website.value) return;
+    const btn = $('.submit', form), label = btn.textContent; btn.disabled = true; btn.textContent = 'Booking…';
+    const data = new FormData(form); data.set('starts_at', picked);
+    try {
+      const r = await fetch(api, { method: 'POST', headers: { Accept: 'application/json' }, body: data }); const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) {
+        $('.book-in').innerHTML = `<button class="book-x" type="button" data-book-close aria-label="Close">&times;</button><div class="done" role="status" tabindex="-1"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>You're booked in.</h3><p>We'll call you on ${esc(data.get('phone'))} on ${esc(j.when)}. We've emailed you a confirmation with a calendar invite.</p></div>`;
+        $('.done').focus(); return;
+      }
+      if (j.error === 'taken') { status('bad', 'Sorry, someone just took that time. Please pick another.'); loaded = 0; toStep(1); load(); }
+      else if (j.error === 'already') status('bad', `You already have a call booked for ${esc(j.when)}. Check your email for the link to change it.`);
+      else if (j.error === 'too_many') status('bad', 'Too many tries. Please wait a while and try again.');
+      else status('bad', 'Please check your details and try again.');
+    } catch { status('bad', 'Sorry, that didn\'t go through. Please check your connection and try again.'); }
+    btn.disabled = false; btn.textContent = label;
+  });
+  if (location.hash === '#book') open();
 })();
