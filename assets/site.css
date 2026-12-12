@@ -207,6 +207,8 @@ p{margin:0}
 .plans.four{grid-template-columns:repeat(4,minmax(0,1fr))}.plans.four .plan,.plans.four .plan:nth-child(n+4){grid-column:auto}
 .plans.four .plan .amt b{font-size:40px}.plans.four .plan ul{align-content:start}
 .plans.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}.plans.two .plan,.plans.two .plan:nth-child(n+4){grid-column:auto}.plans.two .plan ul{align-content:start}
+.plans.one{grid-template-columns:1fr;margin-top:20px}.plans.one .plan,.plans.one .plan:nth-child(n+4){grid-column:auto}.plans.one .plan ul{align-content:start}
+@media(min-width:861px){.plans.one .plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;row-gap:10px;align-items:start}.plans.one .plan>*{grid-column:1}.plans.one .plan>ul{grid-column:2;grid-row:1/4;margin:0}.plans.one .plan>.btn{grid-column:2;grid-row:4;align-self:end}}
 .addons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}.addons .extra-tags{margin-top:0;flex-direction:column;align-items:flex-start;justify-content:flex-start}.addons .xt-price{text-align:left;margin-top:auto}
 .extra-tags{margin-top:20px;background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:22px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .extra-tags h3{font-size:20px}.extra-tags p{color:var(--muted);margin-top:4px;font-size:15px}
