@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="format-detection" content="telephone=no, email=no, address=no, date=no"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>The Harbour House</title>
-<link rel="icon" href="../icon-32.png"><style>
+<style>
 @font-face{font-family:"Archivo";src:url(../fonts/archivo-wdth.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,-apple-system,sans-serif}
 .wrap{max-width:520px;margin:0 auto;padding:0 18px 40px}
@@ -23,11 +23,56 @@ h2{font-size:18px;margin:0 0 6px;font-stretch:108%}
 .copyb{border:0;background:var(--btn);color:var(--btnink);border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;font-family:inherit}
 .soc{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}.soc a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;text-decoration:none;transition:transform .15s}.soc a:active{transform:scale(.92)}.soc svg{width:24px;height:24px}
 .follow h2{text-align:center;font-size:15px;margin:0 0 12px}
+.bc-band{background:var(--band,var(--hero));height:170px;display:flex;justify-content:flex-start;align-items:flex-start;padding:16px}
+.bc-band .bc-logo{max-height:40px;max-width:96px;object-fit:contain;background:#fff;border-radius:12px;padding:6px 10px}.bc-band .bc-logo.on-dark{background:#141414}
+.card.bc{margin-top:-90px;text-align:center;padding:0 20px 22px}
+.bc-av{width:132px;height:132px;margin:-0px auto 14px;transform:translateY(-40px);margin-bottom:-26px;border-radius:50%;border:5px solid var(--card);background:var(--card);box-shadow:0 10px 30px -12px rgba(0,0,0,.45);overflow:hidden;display:grid;place-items:center}
+.bc-photo{width:100%;height:100%;object-fit:cover}
+.bc-av-logo{width:100%;height:100%;display:grid;place-items:center;background:#fff}.bc-av-logo img{max-width:78%;max-height:78%;object-fit:contain}
+.bc-init{width:100%;height:100%;display:grid;place-items:center;background:var(--btn);color:var(--btnink);font-size:44px;font-weight:800;font-stretch:112%}
+.bc-name{font-size:28px;line-height:1.15;font-stretch:112%;font-weight:800;margin:0}
+.bc-role{margin:6px 0 0;font-weight:600}.bc-co{margin:2px 0 0;color:var(--muted)}
+.bc-quick{display:flex;justify-content:center;gap:10px;margin:20px 0 18px;flex-wrap:wrap}
+.bc-quick a{flex:1 1 0;min-width:64px;max-width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:600}
+.bc-quick a span{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--soft);color:var(--ink);transition:transform .15s}.bc-quick a:active span{transform:scale(.94)}
+.bc-quick svg,.bc-ic svg,.b svg{width:22px;height:22px}
+.bc-rows{padding:6px 18px}
+.bc-row{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}.bc-row:last-child{border:0}
+.bc-row>span:last-child{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;font-weight:600}.bc-row small{font-weight:500;color:var(--muted);font-size:12.5px}
+.bc-ic{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
+.bc-bio{margin:0;white-space:pre-line;opacity:.85}
+.ov[hidden]{display:none!important}
+.mn{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.mn-top{position:sticky;top:0;z-index:2;background:var(--hero);color:var(--heroink);padding:14px 18px 0}
+.mn-bar{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}.mn-bar h2{margin:0;font-size:22px;color:var(--heroink)}
+.mn-tabs{max-width:520px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:12px 0 14px;scrollbar-width:none}.mn-tabs::-webkit-scrollbar{display:none}
+.mn-tabs button{flex:0 0 auto;padding:9px 16px;border-radius:999px;border:2px solid var(--heroink);background:transparent;color:var(--heroink);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.mn-tabs button[aria-selected=true]{background:var(--heroink);color:var(--hero)}
+.mn .wrap{padding-top:16px}.mn .card{margin-top:0}.mn .card+.card{margin-top:14px}.mn-p[hidden]{display:none}
+.mn h3{font-size:19px;margin:0 0 2px;font-stretch:108%}
+.mi{padding:12px 0;border-bottom:1px solid var(--line)}.mi:last-child{border:0;padding-bottom:2px}
+.mi-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.mi-top b{font-size:16.5px}.mi-p{font-weight:800;white-space:nowrap}
+.mi p{margin:3px 0 0;color:var(--muted);font-size:14.5px}.mi-d{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.mnote{color:var(--muted);font-size:14.5px;text-align:center;margin:0}
+.ov-x{flex:0 0 40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;font-family:inherit}
+.gm{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
+.gm-box{background:var(--card);color:var(--ink);border-radius:22px;padding:18px;width:100%;max-width:400px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.gm-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.gm-top h2{margin:0;font-size:20px}
+.gm-stats{display:flex;justify-content:space-between;gap:10px;margin:0 0 12px;padding:8px 12px;border-radius:12px;background:var(--soft);font-size:14px;color:var(--muted)}.gm-stats b{color:var(--ink);font-size:16px;margin-left:4px;font-variant-numeric:tabular-nums}
+.gm-sub{margin:4px 0 10px;color:var(--muted);font-size:14px}.gm-sub b{color:var(--ink)}
+.gm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gm-c{position:relative;aspect-ratio:1;border-radius:14px;border:0;background:var(--btn);color:var(--btnink);cursor:pointer;display:grid;place-items:center;padding:0;font-family:inherit;transition:transform .18s,background .18s}
+.gm-c::after{content:"?";font-size:24px;font-weight:800;opacity:.8}.gm-c:active{transform:scale(.94)}
+.gm-c .gm-f{display:none;font-size:32px;line-height:1}.gm-c.up{background:var(--soft)}.gm-c.up::after{content:none}.gm-c.up .gm-f{display:block}
+.gm-c.ok{box-shadow:inset 0 0 0 3px #3BB273;cursor:default}
+.gm-msg{margin:14px 0 0;text-align:center;font-weight:800;font-size:17px}.gm-msg[hidden]{display:none}
+.gm-box .b{margin-top:14px}
 .foot{text-align:center;font-size:12.5px;color:var(--muted);margin-top:26px}.foot a{color:var(--muted)}
-:root{--bg:#F7F6EF;--card:#FFFFFF;--cardline:#FFFFFF;--ink:#141414;--muted:#66665C;--line:#ECEBE3;--soft:#F4F3EA;--hero:#1F3550;--heroink:#ffffff;--btn:#141414;--btnink:#FFFFFF;--altline:#141414}.ex-toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-12px);width:calc(100% - 36px);max-width:420px;box-sizing:border-box;background:var(--ink);color:var(--card);font-size:14.5px;line-height:1.4;padding:12px 16px;border-radius:14px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;text-align:center}.ex-toast.on{opacity:1;transform:translate(-50%,0)}</style></head>
+:root{--bg:#F7F6EF;--card:#FFFFFF;--cardline:#FFFFFF;--ink:#141414;--muted:#66665C;--line:#ECEBE3;--soft:#F4F3EA;--hero:#1F3550;--heroink:#ffffff;--btn:#141414;--btnink:#FFFFFF;--altline:#141414;--band:#1F3550}.ex-toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-12px);width:calc(100% - 36px);max-width:420px;box-sizing:border-box;background:var(--ink);color:var(--card);font-size:14.5px;line-height:1.4;padding:12px 16px;border-radius:14px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;text-align:center}.ex-toast.on{opacity:1;transform:translate(-50%,0)}</style></head>
 <body>
       <div class="hero"><img src="logos/for-hotels.svg" alt="" class=""><h1>The Harbour House</h1><p>Welcome! Everything you need for your stay is below. Reception is open 24 hours.</p></div>
       <div class="wrap">
+      
       <div class="card"><h2>Wi-Fi</h2>
     <div class="row"><span>Network</span><b>HarbourHouse-Guest</b></div>
     <div class="wifi" style="margin-top:8px"><code>anchor2026</code><button class="copyb" data-copytext="anchor2026">Copy</button></div></div>
@@ -40,6 +85,7 @@ The bar is open until midnight.
 Dogs are welcome in ground-floor rooms.</p></div><div class="card sec"><h2>Our local tips</h2><p>Coastal walk: 10 minutes from the front door.
 Best fish and chips: 5 minutes&#39; walk along the harbour.
 Sunday market: Harbour Square, 10am to 2pm.</p></div>
+      
       <div class="card"><h2>Need anything?</h2>
         <a class="b" href="#">Call your host</a>
         <a class="b alt" href="#">Email your host</a></div>
