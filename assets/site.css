@@ -725,3 +725,15 @@ a.who-c:hover .who-shot img{transform:translateX(-50%) translateY(-6px)}
   .fv-toast{padding:7px 9px;gap:7px}.fv-toast svg{width:20px;height:20px}.fv-toast b{font-size:11px}.fv-toast small{display:none}
   .fv-bars{gap:5px;padding-top:16px;padding-bottom:14px}.fv-bars i{width:9px}
 }
+/* the card: one card, two sides, flips between them */
+.cflip-wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
+.cflip{width:min(300px,62%);perspective:1100px;cursor:pointer}
+.cflip-in{position:relative;aspect-ratio:868/1375;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform:rotate(-4deg)}
+.cflip.on .cflip-in{transform:rotate(-4deg) rotateY(180deg)}
+.cflip-in .cardfig-art{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cflip-in .cflip-b{transform:rotateY(180deg)}
+.cflip-btn{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.cflip-btn:hover{border-color:var(--ink)}
+.sw2{width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1px rgba(237,234,224,.4)}.sw2-k{background:#1A1715}.sw2-y{background:#F4F072;margin-left:-13px}
+@media(max-width:640px){.cflip{width:min(200px,56%)}.cflip-wrap{gap:16px;margin-top:6px}}
+@media(prefers-reduced-motion:reduce){.cflip-in{transition:none}}

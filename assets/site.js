@@ -245,3 +245,18 @@
   if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){img.loading='eager';go();if(set)o.disconnect()}}).observe(sc)}
 })();
 
+
+/* "One card. Two sides.": flip the card (turns over once by itself when it comes into view) */
+(() => {
+  const f = document.querySelector('[data-cflip]'), b = document.querySelector('[data-cflip-btn]');
+  if (!f || !b) return;
+  const label = b.querySelector('[data-cflip-label]');
+  let touched = false;
+  const set = on => { f.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); label.textContent = on ? 'See the black side' : 'See the yellow side'; };
+  const flip = () => { touched = true; set(!f.classList.contains('on')); };
+  f.addEventListener('click', flip); b.addEventListener('click', flip);
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(() => { if (!touched) set(true); }, 1200); } }, { threshold: .6 });
+    io.observe(f);
+  }
+})();
