@@ -691,3 +691,37 @@ a.who-c:hover .who-shot img{transform:translateX(-50%) translateY(-6px)}
   .who-shot{height:170px;margin:-16px -16px 14px}
   .who-c h3{font-size:16px}
 }
+/* "What a tap opens": each feature shows a small picture of the real thing */
+.tapopens .feat{flex-direction:column;align-items:stretch;gap:14px;padding:0;overflow:hidden}
+.tapopens .feat>div:last-child{padding:0 20px 20px}
+.fv{height:112px;display:flex;align-items:center;justify-content:center;gap:10px;background:radial-gradient(100% 120% at 50% 0%,rgba(244,240,114,.09),transparent 70%),#151513;border-bottom:1px solid var(--line);padding:0 18px}
+.fv svg{display:block}
+.fv-rev{flex-direction:column;gap:8px}
+.fv-stars{display:flex;gap:4px}.fv-stars svg{width:18px;height:18px;fill:#F5B90A}
+.fv-btn{display:flex;align-items:center;gap:8px;background:#2a2219;color:#fff;font-weight:700;font-size:13px;border-radius:10px;padding:9px 16px;box-shadow:0 8px 20px -10px rgba(0,0,0,.8)}
+.fv-g{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff}.fv-g svg{width:12px;height:12px;fill:#4285F4}
+.fv-soc i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#fff;box-shadow:0 8px 18px -10px rgba(0,0,0,.8)}
+.fv-soc svg{width:22px;height:22px;fill:var(--c)}
+.fv-wifi{flex-direction:column;gap:6px;align-items:stretch}
+.fv-row{display:flex;align-items:center;gap:10px;background:#FBF8F0;color:#1b1b1b;border-radius:10px;padding:7px 10px;font-size:12.5px}
+.fv-row small{color:#8a877d;flex:0 0 62px}.fv-row b{flex:1}.fv-row em{font-style:normal;font-weight:700;font-size:11px;background:#1b1b1b;color:#fff;border-radius:6px;padding:3px 8px}
+.fv-th i{width:34px;height:58px;border-radius:9px;background:linear-gradient(var(--a) 0 46%,#FBF8F0 46%);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 18px -10px rgba(0,0,0,.8)}
+.fv-th i:nth-child(3){transform:translateY(-6px) scale(1.08)}
+.fv-toast{display:flex;align-items:center;gap:10px;background:#FBF8F0;color:#1b1b1b;border-radius:14px;padding:10px 14px;box-shadow:0 10px 24px -12px rgba(0,0,0,.9)}
+.fv-toast svg{width:26px;height:26px;flex:none}.fv-toast span{display:flex;flex-direction:column;line-height:1.25}.fv-toast b{font-size:13px}.fv-toast small{font-size:11.5px;color:#77746B}
+.fv-bars{align-items:flex-end;gap:7px;padding-top:22px;padding-bottom:18px}
+.fv-bars i{position:relative;width:14px;height:var(--h);border-radius:4px 4px 2px 2px;background:#F0D93C}
+.fv-bars u{position:absolute;left:0;right:0;bottom:0;height:var(--k);background:#EDEAE0;border-radius:3px 3px 2px 2px;opacity:.9}
+@media(max-width:640px){
+  .fv{height:86px;padding:0 10px;gap:6px}
+  .tapopens .feat{gap:10px}
+  .tapopens .feat>div:last-child{padding:0 12px 12px}
+  .fv-btn{font-size:10.5px;padding:7px 9px;gap:5px}.fv-g{width:16px;height:16px}.fv-g svg{width:10px;height:10px}
+  .fv-stars svg{width:13px;height:13px}
+  .fv-btn{white-space:nowrap;font-size:12px;padding:8px 12px}.fv-xs{display:none}
+  .fv-soc i{width:32px;height:32px;border-radius:10px}.fv-soc svg{width:16px;height:16px}
+  .fv-row{font-size:10.5px;padding:5px 7px;gap:6px}.fv-row small{flex-basis:44px}.fv-row em{display:none}
+  .fv-th i{width:22px;height:42px;border-radius:7px}
+  .fv-toast{padding:7px 9px;gap:7px}.fv-toast svg{width:20px;height:20px}.fv-toast b{font-size:11px}.fv-toast small{display:none}
+  .fv-bars{gap:5px;padding-top:16px;padding-bottom:14px}.fv-bars i{width:9px}
+}
