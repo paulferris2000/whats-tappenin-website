@@ -196,6 +196,7 @@ p{margin:0}
 .plan .amt span{color:var(--muted);font-size:15px;white-space:nowrap}
 .plan .setup{font-size:14.5px;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line)}
 .plan .setup b{color:var(--ink)}
+.plan .setup{display:grid;gap:6px}.plan .setup .su-t{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}.plan .setup .su-r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--ink)}.plan .setup .su-r b{font-size:17px;font-weight:800;white-space:nowrap}.plan .setup small{font-size:13px;color:var(--muted)}
 .plan ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;flex:1}
 .plan li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15px}
 .plan li svg{width:20px;height:20px;margin-top:2px}
