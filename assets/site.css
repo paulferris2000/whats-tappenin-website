@@ -678,3 +678,16 @@ a:hover .who-more svg{transform:translateX(3px)}
   .dash .wrap{gap:0}
   .dash-note{text-align:left}
 }
+/* use cases: each card shows the top of that business type's example page */
+.who-c{overflow:hidden}
+.who-shot{display:block;position:relative;height:190px;margin:-24px -24px 22px;background:radial-gradient(120% 90% at 50% 100%,color-mix(in srgb,var(--a) 70%,#000) 0%,color-mix(in srgb,var(--a) 28%,#0a0a0a) 70%);overflow:hidden;border-bottom:1px solid var(--line)}
+.who-shot img{position:absolute;left:50%;top:26px;width:62%;height:auto;transform:translateX(-50%);border-radius:22px 22px 0 0;border:5px solid #1b1b1b;border-bottom:0;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);transition:transform .35s}
+a.who-c:hover .who-shot img{transform:translateX(-50%) translateY(-6px)}
+.who-c .who-i{display:none}
+@media(max-width:640px){
+  .whos{display:flex;grid-template-columns:none;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(18px,4vw,56px);margin:22px calc(-1 * clamp(18px,4vw,56px)) 0;padding:0 clamp(18px,4vw,56px) 6px;scrollbar-width:none}
+  .whos::-webkit-scrollbar{display:none}
+  .who-c{flex:0 0 72%;scroll-snap-align:start;padding:16px}
+  .who-shot{height:170px;margin:-16px -16px 14px}
+  .who-c h3{font-size:16px}
+}
