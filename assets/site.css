@@ -654,28 +654,6 @@ a:hover .who-more svg{transform:translateX(3px)}
   #quick-form{grid-template-columns:1fr}.qf label{position:absolute;left:-5000px}
   #quick-form .submit{width:100%}
 }
-.hero .acts .bi{width:19px;height:19px}
-.reg-call{margin:22px 0 0}
-/* book a call pop-up */
-html.modal-open{overflow:hidden}
-.book{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);overflow:auto}
-.book::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
-.book-in{position:relative;padding:28px}
-.book h2{font-size:clamp(24px,3vw,30px);margin:4px 0 8px;padding-right:30px}
-.book-sub{color:var(--muted);font-size:15px;margin:0 0 18px}
-.book-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
-.book-days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-.book-days button,.book-grid button{flex:none;border:1px solid rgba(237,234,224,.2);background:transparent;color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.book-days button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.book-dl{font-size:14px;color:var(--muted);margin:14px 0 10px}
-.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-.book-grid button:hover,.book-days button:hover{border-color:#F4F072}
-.book-load{color:var(--muted);margin:16px 0}.book-load a{color:inherit}
-.book-picked{margin:0 0 16px;font-size:16px}
-.linkbtn{background:none;border:0;color:#F4F072;text-decoration:underline;font:inherit;cursor:pointer;padding:0 4px}
-#book-form .submit{width:100%;margin-top:18px}
-.book .done{padding:20px 0 6px}
-@media(max-width:560px){.book-in{padding:22px 18px}.book .fgrid{grid-template-columns:1fr;gap:12px}}
 /* phones: a shorter page */
 @media(max-width:640px){
   .feat p{display:none}
