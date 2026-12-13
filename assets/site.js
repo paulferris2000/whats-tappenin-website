@@ -261,7 +261,7 @@
   }
 })();
 
-/* "Try it with your business": the visitor's name, type and colour shown in the example phone.
+/* "Try it with your business": the visitor's name and type shown in the example phone.
    Preview only: nothing is saved or sent until they use the sign-up form. */
 (() => {
   const form = document.getElementById('try-build');
@@ -280,7 +280,7 @@
     'hotels': 'Welcome! Everything you need for your stay is below.',
     'holiday-lets': 'Welcome! We hope you have a lovely stay. Everything you need is below.'
   };
-  let colour = '', touched = false;
+  let touched = false;
   const inkFor = hex => {
     const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
     const L = .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
@@ -298,8 +298,6 @@
     const name = nameIn.value.trim();
     h1.textContent = name || h1.dataset.orig;
     if (sub) sub.textContent = name ? subs[typeIn.value] || sub.dataset.orig : sub.dataset.orig;
-    const root = d.documentElement.style;
-    if (colour) { const ink = inkFor(colour); root.setProperty('--hero', colour); root.setProperty('--band', colour); root.setProperty('--heroink', ink); }
     const cs = getComputedStyle(d.documentElement), heroBg = cs.getPropertyValue('--hero').trim(), heroInk = cs.getPropertyValue('--heroink').trim();
     let ini = hero.querySelector('.tb-ini');
     if (name) {
@@ -308,8 +306,8 @@
         ini.style.cssText = 'display:grid;place-items:center;width:96px;height:96px;margin:0 auto 14px;border-radius:24px;font-weight:800;font-size:38px;font-stretch:112%;letter-spacing:-.02em';
         hero.insertBefore(ini, hero.firstChild);
       }
-      const accent = colour || heroBg, dark = inkFor(accent) === '#ffffff';
-      ini.style.background = dark ? '#ffffff' : '#141414'; ini.style.color = accent;
+      ini.style.background = cs.getPropertyValue('--btn').trim(); ini.style.color = cs.getPropertyValue('--btnink').trim();
+      ini.style.boxShadow = '0 0 0 2px ' + heroInk;
       ini.textContent = initials(name) || '★';
       if (logo) logo.hidden = true;
     } else {
@@ -339,7 +337,6 @@
     phone.classList.remove('scrolled');
     changed();
   });
-  form.addEventListener('change', e => { if (e.target.name === 'tb-col') { colour = e.target.value; changed(); } });
   form.addEventListener('submit', e => e.preventDefault());
 
   go.addEventListener('click', () => {
@@ -349,7 +346,7 @@
     const label = typeIn.options[typeIn.selectedIndex].text;
     if (biz && !biz.value) biz.value = nameIn.value.trim();
     if (type) type.value = label;
-    if (prod) prod.value = 'Free pilot (quick sign-up). Tried the page preview: ' + label + (colour ? ', colour ' + colour : '');
+    if (prod) prod.value = 'Free pilot (quick sign-up). Tried the page preview: ' + label;
     const box = quick.closest('.quick-in');
     if (box) { box.classList.remove('tb-flash'); void box.offsetWidth; box.classList.add('tb-flash'); }
     setTimeout(() => { const n = quick.querySelector('[name=full_name]'); if (n) n.focus({ preventScroll: true }); }, 600);
