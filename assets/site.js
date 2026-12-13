@@ -261,92 +261,41 @@
   }
 })();
 
-/* "Try it with your business": the visitor's name and type shown in the example phone.
-   Preview only: nothing is saved or sent until they use the sign-up form. */
+/* "See a page like yours": pick a type of business and the example phone switches to that page */
 (() => {
   const form = document.getElementById('try-build');
   const phone = form && form.parentElement.querySelector('.dphone');
   const f = phone && phone.querySelector('iframe');
   if (!f) return;
-  const nameIn = form.querySelector('#tb-name'), typeIn = form.querySelector('#tb-type');
-  const go = form.querySelector('.tb-go'), bar = phone.querySelector('.sp-status');
+  const typeIn = form.querySelector('#tb-type'), go = form.querySelector('.tb-go'), bar = phone.querySelector('.sp-status');
   const note = form.parentElement.querySelector('.sc-note-s'), qr = form.parentElement.querySelector('.qr-try');
-  const subs = {
-    'cafes': 'Thanks for popping in!',
-    'restaurants-bars': 'Thanks for visiting. We hope you enjoyed it!',
-    'barbers-salons': 'Thanks for coming in. See you next time!',
-    'shops': 'Thanks for shopping local!',
-    'gyms-padel': 'Great to see you. Have a good session!',
-    'hotels': 'Welcome! Everything you need for your stay is below.',
-    'holiday-lets': 'Welcome! We hope you have a lovely stay. Everything you need is below.'
-  };
-  let touched = false;
-  const inkFor = hex => {
-    const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
-    const L = .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
-    return 1.05 / (L + .05) >= (L + .05) / .057 ? '#ffffff' : '#141414';
-  };
-  const initials = n => n.replace(/&/g, ' ').split(/\s+/).filter(w => w && !/^the$/i.test(w)).slice(0, 2).map(w => [...w][0]).join('').toUpperCase();
+  const label = () => typeIn.options[typeIn.selectedIndex].text;
 
-  function apply() {
-    let d;
-    try { d = f.contentDocument; } catch (e) { return; }
-    const hero = d && d.querySelector('.hero');
-    if (!hero) return;
-    const h1 = hero.querySelector('h1'), sub = hero.querySelector('p'), logo = hero.querySelector('img');
-    if (!h1.dataset.orig) { h1.dataset.orig = h1.textContent; if (sub) sub.dataset.orig = sub.textContent; }
-    const name = nameIn.value.trim();
-    h1.textContent = name || h1.dataset.orig;
-    if (sub) sub.textContent = name ? subs[typeIn.value] || sub.dataset.orig : sub.dataset.orig;
-    const cs = getComputedStyle(d.documentElement), heroBg = cs.getPropertyValue('--hero').trim(), heroInk = cs.getPropertyValue('--heroink').trim();
-    let ini = hero.querySelector('.tb-ini');
-    if (name) {
-      if (!ini) {
-        ini = d.createElement('span'); ini.className = 'tb-ini'; ini.setAttribute('aria-hidden', 'true');
-        ini.style.cssText = 'display:grid;place-items:center;width:96px;height:96px;margin:0 auto 14px;border-radius:24px;font-weight:800;font-size:38px;font-stretch:112%;letter-spacing:-.02em';
-        hero.insertBefore(ini, hero.firstChild);
-      }
-      ini.style.background = cs.getPropertyValue('--btn').trim(); ini.style.color = cs.getPropertyValue('--btnink').trim();
-      ini.style.boxShadow = '0 0 0 2px ' + heroInk;
-      ini.textContent = initials(name) || '★';
-      if (logo) logo.hidden = true;
-    } else {
-      if (ini) ini.remove();
-      if (logo) logo.hidden = false;
-    }
-    if (bar && heroBg) { bar.style.background = heroBg; bar.style.color = heroInk; const ic = bar.querySelector('.sp-ic'); if (ic) ic.style.setProperty('--pt', heroInk); }
-  }
-
-  function changed() {
-    if (!touched) {
-      touched = true;
-      if (note) note.textContent = 'This is a preview of your page. Nothing is saved. We set up the real one for you, with your logo, links and Wi-Fi.';
-      if (qr) qr.hidden = true;
-    }
-    go.hidden = !nameIn.value.trim();
-    apply();
-  }
+  /* keep the phone's status bar the same colour as the page's header */
+  f.addEventListener('load', () => {
+    try {
+      const cs = getComputedStyle(f.contentDocument.documentElement);
+      const bg = cs.getPropertyValue('--hero').trim(), ink = cs.getPropertyValue('--heroink').trim();
+      if (bar && bg) { bar.style.background = bg; bar.style.color = ink; const ic = bar.querySelector('.sp-ic'); if (ic) ic.style.setProperty('--pt', ink); }
+    } catch (e) {}
+  });
 
   form.hidden = false;
-  f.loading = 'eager';
-  f.addEventListener('load', apply);
-  nameIn.addEventListener('input', changed);
   typeIn.addEventListener('change', () => {
     f.src = 'assets/examples/for-' + typeIn.value + '.html';
-    f.title = 'Preview of your page. Scroll to see it all.';
+    f.title = 'Example page for a ' + label().toLowerCase() + ', a made-up business. Scroll to see it all.';
     phone.classList.remove('scrolled');
-    changed();
+    if (note) note.textContent = 'A real page, filled in for a made-up business. We set yours up with your name, logo, links and Wi-Fi.';
+    if (qr) qr.hidden = true;
   });
   form.addEventListener('submit', e => e.preventDefault());
 
   go.addEventListener('click', () => {
     const quick = document.getElementById('quick-form');
     if (!quick) return;
-    const biz = quick.querySelector('[name=business_name]'), type = quick.querySelector('[name=business_type]'), prod = quick.querySelector('[name=products]');
-    const label = typeIn.options[typeIn.selectedIndex].text;
-    if (biz && !biz.value) biz.value = nameIn.value.trim();
-    if (type) type.value = label;
-    if (prod) prod.value = 'Free pilot (quick sign-up). Tried the page preview: ' + label;
+    const type = quick.querySelector('[name=business_type]'), prod = quick.querySelector('[name=products]');
+    if (type) type.value = label();
+    if (prod) prod.value = 'Free pilot (quick sign-up). Looked at the example page for: ' + label();
     const box = quick.closest('.quick-in');
     if (box) { box.classList.remove('tb-flash'); void box.offsetWidth; box.classList.add('tb-flash'); }
     setTimeout(() => { const n = quick.querySelector('[name=full_name]'); if (n) n.focus({ preventScroll: true }); }, 600);
